@@ -40,6 +40,7 @@
     "accept": "Aggiorna",
     "later": "Continua senza aggiornare",
     "working": "Aggiornamento del programma di installazione. Si riaprirà al termine.",
+    "workingTitle": "Aggiornamento del programma di installazione",
     "failed": "Non è stato possibile aggiornare il programma di installazione. Puoi riprovare o continuare con questa versione."
   },
   "welcome": {

@@ -40,6 +40,7 @@
     "accept": "Mettre à jour",
     "later": "Continuer sans mettre à jour",
     "working": "Mise à jour de l'installateur. Il s'ouvrira à nouveau une fois terminé.",
+    "workingTitle": "Mise à jour de l'installateur",
     "failed": "L'installateur n'a pas pu être mis à jour. Vous pouvez réessayer ou continuer avec cette version."
   },
   "welcome": {

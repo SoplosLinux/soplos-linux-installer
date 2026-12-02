@@ -5,6 +5,23 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/).
 
+## [3.0.0-3] - 2026-12-02
+
+### Changed
+- The window that offers the update of the installer no longer keeps both
+  buttons while it updates: the disabled one looked active, and "Continue
+  without updating" did nothing. While it updates it has no buttons, its title
+  says that the installer is being updated and the thin bar of the other
+  Soplos apps slides under the text. If the update fails, the buttons come
+  back so it can be tried again or the installation can continue with this
+  version. The window is drawn by the version already installed, so an
+  installer older than this one keeps showing the previous window while it
+  updates to this one.
+
+### Fixed
+- Pressing Enter on the update window while it updated could start the update
+  a second time.
+
 ## [3.0.0-2] - 2026-11-27
 
 ### Added

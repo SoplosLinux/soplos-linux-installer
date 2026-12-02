@@ -40,6 +40,7 @@
     "accept": "Aktualisieren",
     "later": "Ohne Aktualisierung fortfahren",
     "working": "Das Installationsprogramm wird aktualisiert. Es öffnet sich erneut, wenn es fertig ist.",
+    "workingTitle": "Das Installationsprogramm wird aktualisiert",
     "failed": "Das Installationsprogramm konnte nicht aktualisiert werden. Sie können es erneut versuchen oder mit dieser Version fortfahren."
   },
   "welcome": {

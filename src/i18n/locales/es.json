@@ -40,6 +40,7 @@
     "accept": "Actualizar",
     "later": "Continuar sin actualizar",
     "working": "Actualizando el instalador. Se abrirá de nuevo cuando termine.",
+    "workingTitle": "Actualizando el instalador",
     "failed": "No se pudo actualizar el instalador. Puedes volver a intentarlo o continuar con esta versión."
   },
   "welcome": {

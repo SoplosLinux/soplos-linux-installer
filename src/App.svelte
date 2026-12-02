@@ -125,6 +125,8 @@
   let updateFailed = false;
 
   async function applyUpdate() {
+    // Enter on the window reaches here too, so a second press must not start it again.
+    if (updating) return;
     updating = true;
     updateFailed = false;
     try {
@@ -271,17 +273,23 @@
   {/if}
 
   {#if updateVersion}
+    <!-- While it updates there are no buttons and the title says so; the thin
+         bar of the other Soplos apps slides under the text. If the update fails,
+         the buttons come back. -->
     <Modal
       variant="confirm"
-      title={$_("update.title")}
+      title={updating ? $_("update.workingTitle") : $_("update.title")}
       confirmLabel={$_("update.accept")}
       cancelLabel={$_("update.later")}
-      confirmDisabled={updating}
+      showFooter={!updating}
       onClose={skipUpdate}
       onConfirm={applyUpdate}
     >
       {#if updating}
         {$_("update.working")}
+        <div class="relative mt-3 h-1.5 overflow-hidden rounded-full bg-surface-2">
+          <div class="absolute inset-y-0 bg-primary progress-fill"></div>
+        </div>
       {:else if updateFailed}
         {$_("update.failed")}
       {:else}

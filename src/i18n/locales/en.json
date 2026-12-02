@@ -40,6 +40,7 @@
     "accept": "Update",
     "later": "Continue without updating",
     "working": "Updating the installer. It will open again when it finishes.",
+    "workingTitle": "Updating the installer",
     "failed": "The installer could not be updated. You can try again or continue with this version."
   },
   "welcome": {

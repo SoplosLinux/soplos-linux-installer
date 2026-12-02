@@ -40,6 +40,7 @@
     "accept": "Actualizează",
     "later": "Continuă fără actualizare",
     "working": "Se actualizează programul de instalare. Se va deschide din nou când termină.",
+    "workingTitle": "Se actualizează programul de instalare",
     "failed": "Programul de instalare nu a putut fi actualizat. Poți încerca din nou sau continua cu această versiune."
   },
   "welcome": {

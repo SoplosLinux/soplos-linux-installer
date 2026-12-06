@@ -227,8 +227,18 @@ pub fn configure(ctx: &mut Ctx, plan: &Plan) -> Result<(), String> {
 }
 
 /// The groups of the live user in the production image, without disk and
-/// autologin (DESIGN.md, section 6.5).
-const GROUPS: [&str; 9] = ["sudo", "adm", "cdrom", "audio", "video", "plugdev", "users", "netdev", "lp"];
+/// autologin (DESIGN.md, section 6.5), and systemd-journal: Soplos System
+/// Service reads the earlier boots from the system journal, which only its
+/// readers see.
+const GROUPS: [&str; 10] = ["sudo", "adm", "cdrom", "audio", "video", "plugdev", "users", "netdev", "lp", "systemd-journal"];
+
+/// The shell of a user in a passwd file, if it has one.
+fn shell_of(passwd: &str, user: &str) -> Option<String> {
+    passwd.lines().find_map(|l| {
+        let f: Vec<&str> = l.split(':').collect();
+        (f.len() >= 7 && f[0] == user && !f[6].is_empty()).then(|| f[6].to_string())
+    })
+}
 
 /// Step 5: the user, the passwords, and the live user gone.
 pub fn users(ctx: &mut Ctx, plan: &Plan) -> Result<(), String> {
@@ -238,6 +248,11 @@ pub fn users(ctx: &mut Ctx, plan: &Plan) -> Result<(), String> {
     }
     // The live user first, so its uid is free and nothing of it is left.
     let passwd = std::fs::read_to_string(t("/etc/passwd")).unwrap_or_default();
+    // The new user takes the shell the image gives its live user (zsh in the
+    // Soplos images), as long as the installed system has it.
+    let shell = shell_of(&passwd, "liveuser")
+        .filter(|s| ctx.dry_run || Path::new(&t(s)).exists())
+        .unwrap_or_else(|| "/bin/bash".to_string());
     if ctx.dry_run || passwd.lines().any(|l| l.starts_with("liveuser:")) {
         let _ = ctx.chroot(&["userdel", "-f", "-r", "liveuser"], None);
     }
@@ -250,7 +265,7 @@ pub fn users(ctx: &mut Ctx, plan: &Plan) -> Result<(), String> {
         .filter(|g| ctx.dry_run || existing.lines().any(|l| l.starts_with(&format!("{g}:"))))
         .collect();
     let groups = groups.join(",");
-    ctx.chroot(&["useradd", "-m", "-s", "/bin/bash", "-c", &u.full_name, "-G", &groups, &u.login], None)?;
+    ctx.chroot(&["useradd", "-m", "-s", &shell, "-c", &u.full_name, "-G", &groups, &u.login], None)?;
 
     let root = if u.same_root_password { &u.password } else { &u.root_password };
     ctx.chroot(&["chpasswd"], Some(Stdin::Secret(format!("{}:{}\nroot:{}\n", u.login, u.password, root))))?;
@@ -279,14 +294,6 @@ pub fn display_manager(ctx: &mut Ctx, edition: &EditionData, plan: &Plan) -> Res
                     .join("\n")
                     + "\n"
             })?;
-            if let Some(bg) = &edition.lightdm_background {
-                let data = t("/var/lib/lightdm/data");
-                ctx.run("mkdir", &["-p", &data], None)?;
-                ctx.run("cp", &[&t(bg), &format!("{data}/background")], None)?;
-                ctx.run("touch", &[&format!("{data}/.first_boot")], None)?;
-                ctx.chroot(&["chown", "-R", "lightdm:lightdm", "/var/lib/lightdm/data"], None)?;
-                ctx.run("chmod", &["644", &format!("{data}/background")], None)?;
-            }
         }
         "gdm3" => {
             ctx.edit(&t("/etc/gdm3/daemon.conf"), "no live autologin", |text| {
@@ -606,6 +613,20 @@ pub fn finish(ctx: &mut Ctx, edition: &EditionData) -> Result<(), String> {
 
 #[cfg(test)]
 mod tests {
+
+    #[test]
+    fn the_new_user_takes_the_shell_of_the_live_user() {
+        let passwd = "root:x:0:0:root:/root:/bin/bash\nliveuser:x:1001:1001::/home/liveuser:/usr/bin/zsh\n";
+        assert_eq!(shell_of(passwd, "liveuser").as_deref(), Some("/usr/bin/zsh"));
+        assert_eq!(shell_of(passwd, "nobody"), None);
+        assert_eq!(shell_of("liveuser:x:1:1::/home/liveuser:\n", "liveuser"), None);
+    }
+
+    #[test]
+    fn the_new_user_can_read_the_system_journal() {
+        assert!(GROUPS.contains(&"systemd-journal"));
+    }
+
     use super::*;
 
     #[test]

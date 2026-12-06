@@ -362,7 +362,7 @@ so no edition-specific logic is hard-coded.
 | Display manager | gdm3 | lightdm | plasmalogin |
 | Autologin removal | GDM `daemon.conf` (AutomaticLogin, TimedLogin) | LightDM `autologin-user`, `/etc/sudoers.d/restart-lightdm` | none |
 | Service action | gdm3 | lightdm | enable plasmalogin.service |
-| Extra finalization | none | LightDM background (`configure-lightdm.sh`) | greeter language (`fix-plasmalogin-locale.sh`) |
+| Extra finalization | none | none (the greeter has no background of its own: it shows the one of each user) | greeter language (`fix-plasmalogin-locale.sh`) |
 | Requirements | 18 GB / 1.8 GB | 18 GB / 1.8 GB | 28 GB / 3.6 GB |
 
 Not ported, because they are obsolete: `clean-modules.sh` (NVIDIA drivers are

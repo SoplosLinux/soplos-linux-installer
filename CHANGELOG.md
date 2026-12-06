@@ -5,6 +5,17 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/).
 
+## [3.0.0-4] - 2026-12-06
+
+### Fixed
+- The installer no longer puts a picture as the background of the LightDM
+  greeter of Tyron: the image declares none on purpose, so the greeter shows
+  the wallpaper of each user. The edition data no longer names one.
+- The new user takes the shell the image gives its live user (zsh in the
+  Soplos images) instead of always `/bin/bash`, when the system has it.
+- The new user is also in `systemd-journal`, so Soplos System Service can read
+  the earlier boots from the system journal.
+
 ## [3.0.0-3] - 2026-12-02
 
 ### Changed

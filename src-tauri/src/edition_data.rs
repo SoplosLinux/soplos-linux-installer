@@ -44,9 +44,6 @@ pub struct EditionData {
     /// Packages installed from the internet (soplos-welcome).
     #[serde(default)]
     pub install_packages: Vec<String>,
-    /// LightDM: the picture copied as the greeter background.
-    #[serde(default)]
-    pub lightdm_background: Option<String>,
     /// Live leftovers deleted at the end: the Calamares files and scripts,
     /// sudo rules of the live user, /etc/apt/sources.list.
     #[serde(default)]

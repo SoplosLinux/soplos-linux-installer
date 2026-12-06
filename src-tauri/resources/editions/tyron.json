@@ -20,7 +20,6 @@
   "installPackages": [
     "soplos-welcome"
   ],
-  "lightdmBackground": "/usr/share/backgrounds/soplos/006.jpg",
   "removeFiles": [
     "/etc/calamares",
     "/usr/share/applications/calamares-install-soplos.desktop",

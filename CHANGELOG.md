@@ -5,6 +5,13 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/).
 
+## [3.0.0-5] - 2026-12-08
+
+### Fixed
+- The system update during installation (`apt-get full-upgrade`) now runs with
+  `--no-install-recommends`, so upgrading existing packages no longer pulls in
+  uninstalled `Recommends` such as `plasma-discover` on Tyson.
+
 ## [3.0.0-4] - 2026-12-06
 
 ### Fixed
@@ -15,6 +22,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
   Soplos images) instead of always `/bin/bash`, when the system has it.
 - The new user is also in `systemd-journal`, so Soplos System Service can read
   the earlier boots from the system journal.
+- The thin bar that slides while the installer updates itself, and the one at
+  the bottom of the window, are seen again: the style of the bar made them
+  relative, and without a height of their own they were drawn with none.
 
 ## [3.0.0-3] - 2026-12-02
 

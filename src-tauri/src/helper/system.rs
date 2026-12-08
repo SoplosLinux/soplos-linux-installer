@@ -421,6 +421,7 @@ pub fn update(ctx: &mut Ctx, from: u8, to: u8) {
         TARGET,
         "apt-get",
         "-y",
+        "--no-install-recommends",
         "-o",
         "Dpkg::Options::=--force-confdef",
         "-o",

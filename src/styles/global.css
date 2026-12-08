@@ -110,6 +110,9 @@
 
 .progress-fill {
   position: relative !important;
+  display: block;
+  height: 100%;
+  width: 35%;
   -webkit-animation: progress-slide 1.2s cubic-bezier(0.4, 0, 0.2, 1) infinite !important;
   animation: progress-slide 1.2s cubic-bezier(0.4, 0, 0.2, 1) infinite !important;
 }

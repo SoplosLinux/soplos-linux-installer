@@ -5,6 +5,16 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/).
 
+## [3.0.0-6] - 2026-12-08
+
+### Fixed
+- The package installation step (`apt-get install` for edition packages) also
+  runs with `--no-install-recommends`, matching `full-upgrade`.
+- The indeterminate progress bar (`src/App.svelte` and `.progress-fill` in
+  `src/styles/global.css`) now uses `h-full` and explicit base dimensions
+  (`display: block`, `height: 100%`, `width: 35%`) so it always renders in
+  WebKitGTK.
+
 ## [3.0.0-5] - 2026-12-08
 
 ### Fixed

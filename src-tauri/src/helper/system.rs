@@ -402,7 +402,7 @@ pub fn packages(ctx: &mut Ctx, edition: &EditionData, from: u8, to: u8) -> Resul
         ctx.run_progress("chroot", &args, from, from)?;
     }
     if !edition.install_packages.is_empty() {
-        let mut args = vec![TARGET, "apt-get", "-y", "install"];
+        let mut args = vec![TARGET, "apt-get", "-y", "--no-install-recommends", "install"];
         args.extend(edition.install_packages.iter().map(String::as_str));
         ctx.run_progress("chroot", &args, to, to)?;
     }

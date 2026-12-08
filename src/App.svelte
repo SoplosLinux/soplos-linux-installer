@@ -254,7 +254,7 @@
         {:else if $installPercent !== null && $installPercent > 0}
           <div class="h-full bg-primary transition-[width] duration-500" style="width: {$installPercent}%"></div>
         {:else}
-          <div class="absolute inset-y-0 bg-primary progress-fill"></div>
+          <div class="h-full bg-primary progress-fill"></div>
         {/if}
       </div>
     {/if}
@@ -288,7 +288,7 @@
       {#if updating}
         {$_("update.working")}
         <div class="relative mt-3 h-1.5 overflow-hidden rounded-full bg-surface-2">
-          <div class="absolute inset-y-0 bg-primary progress-fill"></div>
+          <div class="h-full bg-primary progress-fill"></div>
         </div>
       {:else if updateFailed}
         {$_("update.failed")}

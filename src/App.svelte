@@ -8,7 +8,7 @@
   import Sidebar from "./components/Sidebar.svelte";
   import WindowControls from "./components/WindowControls.svelte";
   import AboutDialog from "./components/AboutDialog.svelte";
-  import StepHeader from "./components/StepHeader.svelte";
+  import Hero from "./components/Hero.svelte";
   import WizardNav from "./components/WizardNav.svelte";
   import { installPercent, installDone } from "./lib/install";
   import { altHeld, mnemonicActions, keyOf } from "./lib/mnemonics";
@@ -217,19 +217,20 @@
   {/if}
 
   <div class="flex-1 flex flex-col overflow-hidden min-w-0">
-    {#if frameless}
+    <!-- The map of the location step, the partitions of the disk step, the
+         summary and the installation need the whole height: no banner, only
+         the strip that holds the window buttons. The other steps have the
+         fixed banner under the window buttons while the step scrolls under it. -->
+    {#if !["location", "disk", "summary", "install"].includes(stepId)}
+      <Hero
+        title={$_(`steps.${stepId}.title`)}
+        description={$_(`steps.${stepId}.subtitle`)}
+        icon={icons[stepId]}
+      />
+    {:else if frameless}
       <div class="h-7 shrink-0" data-tauri-drag-region></div>
     {/if}
-    <div id="main-scroll" class="content-scroll flex-1 overflow-y-auto p-7 {frameless ? 'pt-0' : ''}">
-      <!-- The map of the location step, the partitions of the disk step, the
-           summary and the installation need the whole height: no banner. -->
-      {#if !["location", "disk", "summary", "install"].includes(stepId)}
-        <StepHeader
-          title={$_(`steps.${stepId}.title`)}
-          subtitle={$_(`steps.${stepId}.subtitle`)}
-          icon={icons[stepId]}
-        />
-      {/if}
+    <div id="main-scroll" class="content-scroll flex-1 overflow-y-auto p-7 {frameless && ['location', 'disk', 'summary', 'install'].includes(stepId) ? 'pt-0' : ''}">
       <svelte:component this={views[stepId]} />
     </div>
 

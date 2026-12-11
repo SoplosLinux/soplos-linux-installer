@@ -5,6 +5,21 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/).
 
+## [3.0.0-9] - 2026-12-11
+
+### Fixed
+
+- With Limine or systemd-boot, GRUB was not fully removed. soplos-grub-theme depends on nothing, so it survived the purge and kept /etc/default/grub, /etc/grub.d/05_soplos_theme and its theme in /boot/grub, and the files of /boot/grub that no package owns stayed too. It is purged now with the GRUB packages (grub-efi-amd64-unsigned added, the current Debian name), and /boot/grub, /etc/default/grub, /etc/default/grub.d and /etc/grub.d are removed from the installed system. The ESP is not touched, so another system's GRUB on it stays.
+- A failed GRUB purge was silently ignored. The installation still goes on (the system boots without it), but it is written to the log.
+
+### Changed
+
+- Presentation: the apps of the current Apps 3.0 presentation of soplos.org.
+  - systemd-boot Editor and Limine Editor have their own scene, only with their boot loader, as GRUB Editor with GRUB.
+  - Panel (optional), Welcome Live, SLI, ISO Builder and Repo Manager are not on the installed system: they appear only in the closing wall, now the 21 apps in three rows of seven.
+  - The texts of the apps are the ones of the web.
+- The installer addresses the user informally in every language, as in Spanish. German, Romanian, French, Portuguese and Russian were formal, in the interface and in the presentation. Romanian says "kernel" everywhere instead of "nucleu".
+
 ## [3.0.0-8] - 2026-12-09
 
 ### Fixed

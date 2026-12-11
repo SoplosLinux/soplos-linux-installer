@@ -31,7 +31,7 @@
   },
   "confirm": {
     "title": "Commencer l'installation ?",
-    "body": "Les modifications choisies pour le disque sont faites maintenant et ne peuvent pas être annulées. Assurez-vous d'avoir une copie de tout ce que vous voulez garder.",
+    "body": "Les modifications choisies pour le disque sont faites maintenant et ne peuvent pas être annulées. Assure-toi d'avoir une copie de tout ce que tu veux garder.",
     "accept": "Installer"
   },
   "update": {
@@ -41,11 +41,11 @@
     "later": "Continuer sans mettre à jour",
     "working": "Mise à jour de l'installateur. Il s'ouvrira à nouveau une fois terminé.",
     "workingTitle": "Mise à jour de l'installateur",
-    "failed": "L'installateur n'a pas pu être mis à jour. Vous pouvez réessayer ou continuer avec cette version."
+    "failed": "L'installateur n'a pas pu être mis à jour. Tu peux réessayer ou continuer avec cette version."
   },
   "welcome": {
     "greeting": "Bienvenue dans Soplos Linux",
-    "intro": "Cet installateur copie Soplos Linux sur votre ordinateur, configure le chargeur d'amorçage que vous choisissez et installe les pilotes dont votre matériel a besoin.",
+    "intro": "Cet installateur copie Soplos Linux sur ton ordinateur, configure le chargeur d'amorçage que tu choisis et installe les pilotes dont ton matériel a besoin.",
     "language": "Langue de l'installateur",
     "checks": {
       "title": "Configuration requise",
@@ -64,13 +64,13 @@
       "internetFail": "Non connecté. Elle est nécessaire pour télécharger les pilotes et Soplos Welcome",
       "power": "Alimentation",
       "powerAc": "Branché sur secteur",
-      "powerBattery": "Sur batterie. Branchez le chargeur : si elle se vide au milieu de l’installation, le système ne démarrera pas"
+      "powerBattery": "Sur batterie. Branche le chargeur : si elle se vide au milieu de l’installation, le système ne démarrera pas"
     }
   },
   "location": {
     "region": "Région",
     "zone": "Ville",
-    "detecting": "Recherche de votre position…",
+    "detecting": "Recherche de ta position…",
     "localTime": "Heure locale : {time}",
     "languageTitle": "Langue",
     "language": "Système",
@@ -79,7 +79,7 @@
     "layout": "Disposition",
     "variant": "Variante",
     "variantDefault": "Par défaut",
-    "test": "Tapez ici pour tester le clavier",
+    "test": "Tape ici pour tester le clavier",
     "regions": {
       "Africa": "Afrique",
       "America": "Amérique",
@@ -96,7 +96,7 @@
   },
   "bootloader": {
     "firmwareUefi": "Cet ordinateur démarre en mode UEFI",
-    "firmwareUefiDetail": "Vous pouvez choisir n’importe lequel des trois chargeurs d’amorçage.",
+    "firmwareUefiDetail": "Tu peux choisir n’importe lequel des trois chargeurs d’amorçage.",
     "firmwareBios": "Cet ordinateur démarre en mode BIOS (legacy)",
     "firmwareBiosDetail": "En BIOS, seuls GRUB et Limine fonctionnent.",
     "grub": "Le chargeur habituel de Debian et Soplos. Il affiche un menu avec tous les systèmes de l’ordinateur.",
@@ -106,7 +106,7 @@
     "uefiAndBios": "UEFI et BIOS",
     "onlyUefi": "UEFI uniquement",
     "secureBootMok": "Secure Boot avec MOK",
-    "secureBootNote": "Les trois permettent Secure Boot. GRUB et systemd-boot démarrent avec la signature de Debian, par exemple avec un noyau Debian. Limine est signé avec votre propre clé (MOK) depuis Soplos Kernel Installer."
+    "secureBootNote": "Les trois permettent Secure Boot. GRUB et systemd-boot démarrent avec la signature de Debian, par exemple avec un noyau Debian. Limine est signé avec ta propre clé (MOK) depuis Soplos Kernel Installer."
   },
   "kernel": {
     "mode": "Type d'installation",
@@ -118,15 +118,15 @@
       "full": "Complète",
       "fullDetail": "La standard, avec le système mis à jour."
     },
-    "level": "Votre processeur prend en charge {level}",
-    "levelUnknown": "Le niveau de votre processeur n'a pas pu être lu",
+    "level": "Ton processeur prend en charge {level}",
+    "levelUnknown": "Le niveau de ton processeur n'a pas pu être lu",
     "levelDetail": "le noyau est installé compilé pour lui.",
     "minimalNote": "le noyau de l'image reste.",
     "branch": "Branche",
     "latest": "Dernière",
     "lts": "LTS",
     "loading": "Lecture des noyaux du dépôt Soplos…",
-    "none": "Le dépôt de noyaux Soplos n'a pas pu être lu. Pendant l'installation, le noyau stock de Soplos pour votre processeur sera tenté ; s'il ne peut pas être installé, le noyau de l'image reste.",
+    "none": "Le dépôt de noyaux Soplos n'a pas pu être lu. Pendant l'installation, le noyau stock de Soplos pour ton processeur sera tenté ; s'il ne peut pas être installé, le noyau de l'image reste.",
     "noBranch": "Absent de cette branche",
     "flavors": {
       "stock": "Le noyau Soplos de tous les jours : équilibré, stable et testé sur les trois éditions.",
@@ -151,14 +151,14 @@
       "alongsideDetail": "Réduit une partition et installe Soplos dans l’espace libéré.",
       "alongsideUnavailable": "Aucune partition ne peut être réduite.",
       "manual": "Manuel",
-      "manualDetail": "Vous choisissez les partitions, leurs usages et systèmes de fichiers.",
-      "manualUnavailable": "Choisissez d’abord un disque."
+      "manualDetail": "Tu choisis les partitions, leurs usages et systèmes de fichiers.",
+      "manualUnavailable": "Choisis d’abord un disque."
     },
     "shrinkWhich": "Partition à réduire",
     "measuring": "Mesure de l’espace utilisé…",
     "shrinkErrors": {
-      "hibernated": "Windows est en veille prolongée ou a le démarrage rapide activé. Démarrez Windows, désactivez le démarrage rapide et éteignez-le complètement avant de continuer.",
-      "unreadable": "L’espace utilisé de cette partition n’a pas pu être mesuré. Elle est peut-être endommagée : vérifiez-la depuis son système.",
+      "hibernated": "Windows est en veille prolongée ou a le démarrage rapide activé. Démarre Windows, désactive le démarrage rapide et éteins-le complètement avant de continuer.",
+      "unreadable": "L’espace utilisé de cette partition n’a pas pu être mesuré. Elle est peut-être endommagée : vérifie-la depuis son système.",
       "unsupported": "Ce système de fichiers ne peut pas être réduit.",
       "nosudo": "La partition n’a pas pu être lue : des droits d’administrateur sont nécessaires.",
       "full": "Il n’y a pas assez d’espace libre dans cette partition pour installer Soplos."
@@ -174,7 +174,7 @@
     "encrypt": "Chiffrer le système",
     "encryptNote": "Une phrase secrète est demandée à chaque démarrage",
     "passphrase": "Phrase secrète de chiffrement",
-    "passphraseConfirm": "Répétez la phrase secrète",
+    "passphraseConfirm": "Répète la phrase secrète",
     "roles": {
       "esp": "Partition EFI",
       "biosgrub": "Amorçage BIOS",
@@ -200,15 +200,15 @@
       "espSmall": "Avec ce chargeur d’amorçage, la partition EFI doit être au moins aussi grande que /boot.",
       "noBiosGrub": "Le BIOS avec une table GPT a besoin d’une partition d’amorçage BIOS (1 Mio).",
       "noLimineFat": "Limine en BIOS a besoin d’une partition FAT32 pour /boot/limine.",
-      "needsFormat": "/, /boot, /home, /opt, /srv, /usr et /var ont besoin d’ext4, btrfs, xfs, F2FS ou JFS : cochez-les pour les formater.",
+      "needsFormat": "/, /boot, /home, /opt, /srv, /usr et /var ont besoin d’ext4, btrfs, xfs, F2FS ou JFS : coche-les pour les formater.",
       "badMount": "Un point de montage de données doit être un chemin complet, comme /mnt/data, hors des dossiers du système.",
-      "unknownFs": "Une partition de données gardée telle quelle a un système de fichiers qui ne peut pas être monté : cochez-la pour la formater.",
-      "noRoomForSwap": "Avec ce swap, cela ne tient pas sur le disque : choisissez « Sans swap ».",
+      "unknownFs": "Une partition de données gardée telle quelle a un système de fichiers qui ne peut pas être monté : coche-la pour la formater.",
+      "noRoomForSwap": "Avec ce swap, cela ne tient pas sur le disque : choisis « Sans swap ».",
       "mbrFour": "MBR permet au plus 4 partitions primaires."
     },
     "wipesAll": "Tout ce qui se trouve sur {disk} sera effacé.",
     "deletes": "Ces partitions seront supprimées : {list}.",
-    "backupNote": "Réduire une partition est sûr, mais sauvegardez vos données avant, en cas de coupure de courant.",
+    "backupNote": "Réduire une partition est sûr, mais sauvegarde tes données avant, en cas de coupure de courant.",
     "partitions": "Partitions",
     "newTableActive": "Nouvelle table (GPT) : tout sera effacé",
     "reset": "Annuler les changements",
@@ -243,21 +243,21 @@
     "atEnd": "À la fin",
     "deleteAll": "Tout supprimer",
     "required": "Nécessaires :",
-    "manualHint": "Créez les partitions dans l’espace libre.",
+    "manualHint": "Crée les partitions dans l’espace libre.",
     "resize": "Redimensionner",
     "resized": "Réduite depuis {from} ; les données sont conservées.",
     "resizeLimits": "De {min} à {max}",
     "noShrinkRoom": "Cette partition ne peut pas être réduite : elle est presque pleine."
   },
   "user": {
-    "account": "Votre compte",
+    "account": "Ton compte",
     "fullName": "Nom complet",
     "login": "Nom d’utilisateur",
     "loginHint": "Pour se connecter. Minuscules, chiffres, - et _",
     "hostname": "Nom de l’ordinateur",
     "hostnameHint": "Le nom de l’ordinateur sur le réseau",
     "password": "Mot de passe",
-    "repeat": "Répétez le mot de passe",
+    "repeat": "Répète le mot de passe",
     "sameRoot": "Utiliser le même mot de passe pour l’administrateur (root)",
     "rootPassword": "Mot de passe root",
     "show": "Afficher",
@@ -268,11 +268,11 @@
       "3": "Fort"
     },
     "problems": {
-      "loginEmpty": "Saisissez un nom d’utilisateur",
+      "loginEmpty": "Saisis un nom d’utilisateur",
       "loginChars": "Uniquement minuscules, chiffres, - et _, en commençant par une lettre",
       "loginLong": "32 caractères au maximum",
       "loginReserved": "Ce nom est déjà utilisé par le système",
-      "hostnameEmpty": "Saisissez un nom pour l’ordinateur",
+      "hostnameEmpty": "Saisis un nom pour l’ordinateur",
       "hostnameChars": "Uniquement lettres, chiffres et -, sans commencer ni finir par -",
       "hostnameLong": "63 caractères au maximum",
       "mismatch": "Les mots de passe ne correspondent pas"
@@ -286,7 +286,7 @@
     "yes": "Oui",
     "no": "Non",
     "root": "Administrateur (root)",
-    "rootSame": "Le même mot de passe que votre compte",
+    "rootSame": "Le même mot de passe que ton compte",
     "rootOwn": "Son propre mot de passe",
     "swapPlain": "Swap de 8 Gio",
     "swapHibernate": "Swap avec hibernation",
@@ -326,7 +326,7 @@
     "welcome": {
       "label": "Bienvenue",
       "title": "Bienvenue",
-      "subtitle": "Choisissez votre langue et vérifiez que l'ordinateur est prêt"
+      "subtitle": "Choisis ta langue et vérifie que l'ordinateur est prêt"
     },
     "location": {
       "label": "Localisation",
@@ -351,28 +351,28 @@
     "user": {
       "label": "Utilisateur",
       "title": "Utilisateur",
-      "subtitle": "Votre compte et le nom de l'ordinateur"
+      "subtitle": "Ton compte et le nom de l'ordinateur"
     },
     "summary": {
       "label": "Résumé",
       "title": "Résumé",
-      "subtitle": "Vérifiez tout avant que l'installation commence"
+      "subtitle": "Vérifie tout avant que l'installation commence"
     },
     "install": {
       "label": "Installation",
       "title": "Installation de Soplos Linux",
-      "subtitle": "Cela prend quelques minutes. Gardez l'ordinateur connecté à internet"
+      "subtitle": "Cela prend quelques minutes. Garde l'ordinateur connecté à internet"
     },
     "finished": {
       "label": "Terminé",
       "title": "Installation terminée",
-      "subtitle": "Soplos Linux est installé sur votre ordinateur"
+      "subtitle": "Soplos Linux est installé sur ton ordinateur"
     }
   },
   "finished": {
-    "done": "{name} est installé sur votre ordinateur.",
-    "restart": "Redémarrez pour commencer à l’utiliser. Vous pouvez aussi rester dans la session live et redémarrer quand vous voulez.",
-    "media": "Quand l’ordinateur s’éteint, retirez la clé USB ou le DVD d’installation.",
-    "welcome": "À votre première connexion, Soplos Welcome s’ouvre, avec les pilotes, les mises à jour et tout le nécessaire pour configurer l’ordinateur à votre goût."
+    "done": "{name} est installé sur ton ordinateur.",
+    "restart": "Redémarre pour commencer à l’utiliser. Tu peux aussi rester dans la session live et redémarrer quand tu veux.",
+    "media": "Quand l’ordinateur s’éteint, retire la clé USB ou le DVD d’installation.",
+    "welcome": "À ta première connexion, Soplos Welcome s’ouvre, avec les pilotes, les mises à jour et tout le nécessaire pour configurer l’ordinateur à ton goût."
   }
 }

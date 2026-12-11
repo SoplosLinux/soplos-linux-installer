@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
 # =============================================================================
 # package.sh
-# Builds Soplos Linux Installer's .deb and moves it straight to the shared
-# Descargas folder and to the MEGA folder of the 3.0 apps, then removes the
-# build's bundle directory so old .debs (one new filename per version bump,
-# never cleaned up on its own) don't keep piling up in target/release/bundle.
+# Builds Soplos Linux Installer's .deb, moves it to the shared Descargas folder
+# and then removes the whole
+# Rust build folder (src-tauri/target) to give the disk space back. The next
+# build compiles everything again from scratch.
 #
 # Usage: ./package.sh
 # =============================================================================
@@ -13,7 +13,8 @@ set -e
 
 PROJECT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 DEST_DIR="$HOME/Descargas/SoplosApps"
-BUNDLE_DIR="$PROJECT_DIR/src-tauri/target/release/bundle"
+TARGET_DIR="$PROJECT_DIR/src-tauri/target"
+BUNDLE_DIR="$TARGET_DIR/release/bundle"
 
 cd "$PROJECT_DIR"
 npm run tauri build
@@ -22,13 +23,11 @@ mkdir -p "$DEST_DIR"
 DEB="$(find "$BUNDLE_DIR/deb" -maxdepth 1 -name '*.deb' -print -quit)"
 [[ -n "$DEB" ]] || { echo "ERROR: no .deb found in $BUNDLE_DIR/deb" >&2; exit 1; }
 
-cp "$DEB" "$DEST_DIR/"
-echo "Copied: $DEST_DIR/$(basename "$DEB")"
+NAME="$(basename "$DEB")"
+mv -f "$DEB" "$DEST_DIR/"
+echo "Moved: $DEST_DIR/$NAME"
 
-MEGA_DIR="$HOME/MEGA/Soplos Apps/Soplos Apps 3.0"
-mkdir -p "$MEGA_DIR"
-cp "$DEB" "$MEGA_DIR/"
-echo "Copied: $MEGA_DIR/$(basename "$DEB")"
-
-rm -rf "$BUNDLE_DIR"
-echo "Cleaned up: $BUNDLE_DIR"
+# Only ever this project's own build folder.
+[[ "$TARGET_DIR" == */soplos-linux-installer-3.0/src-tauri/target ]] || { echo "ERROR: unexpected target path $TARGET_DIR" >&2; exit 1; }
+rm -rf "$TARGET_DIR"
+echo "Removed: $TARGET_DIR"

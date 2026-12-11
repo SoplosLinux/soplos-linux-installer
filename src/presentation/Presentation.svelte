@@ -15,7 +15,7 @@
 
   /** "tyron", "tyson" or "boro": the edition being installed. */
   export let edition = "";
-  /** The boot loader chosen: GRUB Editor only shows with GRUB. */
+  /** The boot loader chosen: each boot editor only shows with its own loader. */
   export let bootloader = "";
 
   interface App {
@@ -40,17 +40,25 @@
     { slug: "webapp-manager", name: "WebApp Manager", a1: "#ffc21f", a2: "#ff6a12" },
     { slug: "kernel-installer", name: "Kernel Installer", a1: "#ffc21f", a2: "#ff7a12" },
     { slug: "grub-editor", name: "GRUB Editor", a1: "#ff9a1f", a2: "#ff5a14", needs: "grub" },
+    { slug: "systemd-boot-editor", name: "systemd-boot Editor", a1: "#ffa21f", a2: "#ff4a14", needs: "systemd-boot" },
+    { slug: "limine-editor", name: "Limine Editor", a1: "#ffd23f", a2: "#ff6a12", needs: "limine" },
     { slug: "plymouth-manager", name: "Plymouth Manager", a1: "#ffb52e", a2: "#ff5a14" },
     { slug: "repo-selector", name: "Repo Selector", a1: "#ffc21f", a2: "#ff6a12" },
     { slug: "system-service", name: "System Service", a1: "#ffc21f", a2: "#ff6a12" },
     { slug: "sys-cleaner", name: "Sys Cleaner", a1: "#ffa21f", a2: "#ff4a14" },
   ];
 
-  /** The whole family for the last scene: all sixteen, of every edition. */
+  /** The whole family for the last scene: all twenty-one, of every edition
+   * and boot loader. The ones that are not on the installed system have no
+   * scene of their own: Panel (optional), the live ones and the developer
+   * tools. */
   const FAMILY: { slug: string; name: string }[] = [
     ...APPS.map(({ slug, name }) => ({ slug, name })),
+    { slug: "panel", name: "Panel" },
     { slug: "welcome-live", name: "Welcome Live" },
     { slug: "sli", name: "Soplos Linux Installer" },
+    { slug: "iso-builder", name: "ISO Builder" },
+    { slug: "repo-manager", name: "Repo Manager" },
   ];
 
   const EDITIONS = [
@@ -825,9 +833,10 @@
   }
   .wall {
     display: grid;
-    grid-template-columns: repeat(8, 1fr);
+    /* Twenty-one apps: three rows of seven. */
+    grid-template-columns: repeat(7, 1fr);
     gap: clamp(6px, 1.6cqw, 18px);
-    width: min(88cqw, 720px);
+    width: min(80cqw, 630px);
   }
   .wall img {
     width: 100%;

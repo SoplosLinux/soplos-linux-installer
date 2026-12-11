@@ -455,10 +455,14 @@ fn cmdline(info: &BootInfo, with_root: bool) -> String {
 }
 
 /// GRUB packages, purged when another boot loader is chosen, so a later
-/// GRUB upgrade cannot take the first place of the boot order.
-const GRUB_PACKAGES: [&str; 9] = [
+/// GRUB upgrade cannot take the first place of the boot order. What depends
+/// on GRUB goes with them (grub-btrfs, btrfs-os-prober, GRUB Editor).
+/// soplos-grub-theme depends on nothing, so it is named: it owns
+/// /etc/default/grub, /etc/grub.d/05_soplos_theme and the theme in /boot/grub.
+const GRUB_PACKAGES: [&str; 11] = [
     "grub-efi-amd64",
     "grub-efi-amd64-signed",
+    "grub-efi-amd64-unsigned",
     "grub-efi-amd64-bin",
     "grub-pc",
     "grub-pc-bin",
@@ -466,17 +470,34 @@ const GRUB_PACKAGES: [&str; 9] = [
     "grub2-common",
     "shim-signed",
     "shim-signed-common",
+    "soplos-grub-theme",
 ];
 
+/// What is left of GRUB after the purge: files of the image that no package
+/// owns (grub.cfg, grubenv, modules, fonts) and configuration that a purge
+/// keeps when something else touched it. Only on the installed system; the
+/// ESP is not touched, so another system's GRUB on it stays.
+const GRUB_LEFTOVERS: [&str; 4] = ["/boot/grub", "/etc/default/grub", "/etc/default/grub.d", "/etc/grub.d"];
+
+/// GRUB out of a system that boots with Limine or systemd-boot. A failed
+/// purge does not stop the installation (the system boots without it), but
+/// it is written to the log.
 fn purge_grub(ctx: &mut Ctx) -> Result<(), String> {
     let all: Vec<String> = GRUB_PACKAGES.iter().map(|s| s.to_string()).collect();
     let present = installed(ctx, &all);
-    if present.is_empty() {
-        return Ok(());
+    if !present.is_empty() {
+        let mut args = vec![TARGET, "apt-get", "-y", "--allow-remove-essential", "purge"];
+        args.extend(present.iter().map(String::as_str));
+        if let Err(e) = ctx.run_progress("chroot", &args, 0, 0) {
+            ctx.log(&format!("WARNING: GRUB could not be purged, its packages stay on the system: {e}"));
+        }
     }
-    let mut args = vec![TARGET, "apt-get", "-y", "--allow-remove-essential", "purge"];
-    args.extend(present.iter().map(String::as_str));
-    ctx.run_progress("chroot", &args, 0, 0).map(|_| ()).or_else(|_| Ok(()))
+    for path in GRUB_LEFTOVERS {
+        if let Err(e) = ctx.run("rm", &["-rf", &t(path)], None) {
+            ctx.log(&format!("WARNING: {path} could not be removed: {e}"));
+        }
+    }
+    Ok(())
 }
 
 /// Steps 9 and 10: the kernel command line, the initramfs and the boot loader.

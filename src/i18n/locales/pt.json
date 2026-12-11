@@ -31,7 +31,7 @@
   },
   "confirm": {
     "title": "Iniciar a instalação?",
-    "body": "As alterações escolhidas para o disco são feitas agora e não podem ser desfeitas. Certifique-se de que tem uma cópia de tudo o que quer manter.",
+    "body": "As alterações escolhidas para o disco são feitas agora e não podem ser desfeitas. Certifica-te de que tens uma cópia de tudo o que queres manter.",
     "accept": "Instalar"
   },
   "update": {
@@ -41,11 +41,11 @@
     "later": "Continuar sem atualizar",
     "working": "A atualizar o instalador. Abrirá de novo quando terminar.",
     "workingTitle": "A atualizar o instalador",
-    "failed": "Não foi possível atualizar o instalador. Pode tentar de novo ou continuar com esta versão."
+    "failed": "Não foi possível atualizar o instalador. Podes tentar de novo ou continuar com esta versão."
   },
   "welcome": {
     "greeting": "Bem-vindo ao Soplos Linux",
-    "intro": "Este instalador copia o Soplos Linux para o seu computador, configura o gestor de arranque que escolher e instala os controladores de que o seu hardware precisa.",
+    "intro": "Este instalador copia o Soplos Linux para o teu computador, configura o gestor de arranque que escolheres e instala os controladores de que o teu hardware precisa.",
     "language": "Idioma do instalador",
     "checks": {
       "title": "Requisitos",
@@ -64,13 +64,13 @@
       "internetFail": "Sem ligação. É necessária para transferir os controladores e o Soplos Welcome",
       "power": "Alimentação",
       "powerAc": "Ligado à corrente",
-      "powerBattery": "A funcionar com bateria. Ligue o carregador: se se esgotar a meio da instalação, o sistema não arrancará"
+      "powerBattery": "A funcionar com bateria. Liga o carregador: se se esgotar a meio da instalação, o sistema não arrancará"
     }
   },
   "location": {
     "region": "Região",
     "zone": "Cidade",
-    "detecting": "A procurar a sua localização…",
+    "detecting": "A procurar a tua localização…",
     "localTime": "Hora local: {time}",
     "languageTitle": "Idioma",
     "language": "Sistema",
@@ -79,7 +79,7 @@
     "layout": "Disposição",
     "variant": "Variante",
     "variantDefault": "Predefinida",
-    "test": "Escreva aqui para testar o teclado",
+    "test": "Escreve aqui para testar o teclado",
     "regions": {
       "Africa": "África",
       "America": "América",
@@ -96,7 +96,7 @@
   },
   "bootloader": {
     "firmwareUefi": "Este computador arranca em modo UEFI",
-    "firmwareUefiDetail": "Pode escolher qualquer um dos três gestores de arranque.",
+    "firmwareUefiDetail": "Podes escolher qualquer um dos três gestores de arranque.",
     "firmwareBios": "Este computador arranca em modo BIOS (legacy)",
     "firmwareBiosDetail": "Em BIOS só funcionam o GRUB e o Limine.",
     "grub": "O habitual no Debian e no Soplos. Mostra um menu com todos os sistemas do computador.",
@@ -106,7 +106,7 @@
     "uefiAndBios": "UEFI e BIOS",
     "onlyUefi": "Só UEFI",
     "secureBootMok": "Secure Boot com MOK",
-    "secureBootNote": "Os três permitem o Secure Boot. O GRUB e o systemd-boot arrancam com a assinatura do Debian, por exemplo com um kernel do Debian. O Limine é assinado com a sua própria chave (MOK) a partir do Soplos Kernel Installer."
+    "secureBootNote": "Os três permitem o Secure Boot. O GRUB e o systemd-boot arrancam com a assinatura do Debian, por exemplo com um kernel do Debian. O Limine é assinado com a tua própria chave (MOK) a partir do Soplos Kernel Installer."
   },
   "kernel": {
     "mode": "Tipo de instalação",
@@ -118,15 +118,15 @@
       "full": "Completa",
       "fullDetail": "A padrão, com o sistema atualizado."
     },
-    "level": "O seu processador suporta {level}",
-    "levelUnknown": "Não foi possível ler o nível do seu processador",
+    "level": "O teu processador suporta {level}",
+    "levelUnknown": "Não foi possível ler o nível do teu processador",
     "levelDetail": "o kernel é instalado compilado para ele.",
     "minimalNote": "fica o kernel da imagem.",
     "branch": "Ramo",
     "latest": "Mais recente",
     "lts": "LTS",
     "loading": "A ler os kernels do repositório Soplos…",
-    "none": "Não foi possível ler o repositório de kernels do Soplos. Durante a instalação tenta-se o kernel stock do Soplos para o seu processador; se não puder ser instalado, fica o kernel da imagem.",
+    "none": "Não foi possível ler o repositório de kernels do Soplos. Durante a instalação tenta-se o kernel stock do Soplos para o teu processador; se não puder ser instalado, fica o kernel da imagem.",
     "noBranch": "Não existe neste ramo",
     "flavors": {
       "stock": "O kernel Soplos para o dia a dia: equilibrado, estável e testado nas três edições.",
@@ -151,14 +151,14 @@
       "alongsideDetail": "Reduz uma partição e instala o Soplos no espaço libertado.",
       "alongsideUnavailable": "Nenhuma partição pode ser reduzida.",
       "manual": "Manual",
-      "manualDetail": "Decide as partições, os seus usos e sistemas de ficheiros.",
-      "manualUnavailable": "Escolha primeiro um disco."
+      "manualDetail": "Decides as partições, os seus usos e sistemas de ficheiros.",
+      "manualUnavailable": "Escolhe primeiro um disco."
     },
     "shrinkWhich": "Partição a reduzir",
     "measuring": "A medir o espaço usado…",
     "shrinkErrors": {
-      "hibernated": "O Windows está em hibernação ou tem o arranque rápido ativo. Arranque o Windows, desative o arranque rápido e desligue-o por completo antes de continuar.",
-      "unreadable": "Não foi possível medir o espaço usado desta partição. Pode estar danificada: verifique-a a partir do seu sistema.",
+      "hibernated": "O Windows está em hibernação ou tem o arranque rápido ativo. Arranca o Windows, desativa o arranque rápido e desliga-o por completo antes de continuar.",
+      "unreadable": "Não foi possível medir o espaço usado desta partição. Pode estar danificada: verifica-a a partir do seu sistema.",
       "unsupported": "Este sistema de ficheiros não pode ser reduzido.",
       "nosudo": "Não foi possível ler a partição: são necessárias permissões de administrador.",
       "full": "Não há espaço livre suficiente nesta partição para instalar o Soplos."
@@ -174,7 +174,7 @@
     "encrypt": "Cifrar o sistema",
     "encryptNote": "Será pedida uma palavra-passe em cada arranque",
     "passphrase": "Palavra-passe de cifra",
-    "passphraseConfirm": "Repita a palavra-passe",
+    "passphraseConfirm": "Repete a palavra-passe",
     "roles": {
       "esp": "Partição EFI",
       "biosgrub": "Arranque BIOS",
@@ -200,15 +200,15 @@
       "espSmall": "Com este gestor de arranque a partição EFI deve ser pelo menos tão grande como /boot.",
       "noBiosGrub": "Em BIOS com tabela GPT é precisa uma partição de arranque BIOS (1 MiB).",
       "noLimineFat": "O Limine em BIOS precisa de uma partição FAT32 para /boot/limine.",
-      "needsFormat": "/, /boot, /home, /opt, /srv, /usr e /var precisam de ext4, btrfs, xfs, F2FS ou JFS: marque-as para formatar.",
+      "needsFormat": "/, /boot, /home, /opt, /srv, /usr e /var precisam de ext4, btrfs, xfs, F2FS ou JFS: marca-as para formatar.",
       "badMount": "Um ponto de montagem de dados deve ser um caminho completo, como /mnt/data, fora das pastas do sistema.",
-      "unknownFs": "Uma partição de dados mantida tal como está tem um sistema de ficheiros que não pode ser montado: marque-a para formatar.",
-      "noRoomForSwap": "Com esta swap não cabe no disco: escolha «Sem swap».",
+      "unknownFs": "Uma partição de dados mantida tal como está tem um sistema de ficheiros que não pode ser montado: marca-a para formatar.",
+      "noRoomForSwap": "Com esta swap não cabe no disco: escolhe «Sem swap».",
       "mbrFour": "O MBR permite no máximo 4 partições primárias."
     },
     "wipesAll": "Será apagado tudo o que há em {disk}.",
     "deletes": "Estas partições serão eliminadas: {list}.",
-    "backupNote": "Reduzir uma partição é seguro, mas faça antes uma cópia dos seus dados caso falhe a corrente.",
+    "backupNote": "Reduzir uma partição é seguro, mas faz antes uma cópia dos teus dados caso falhe a corrente.",
     "partitions": "Partições",
     "newTableActive": "Tabela nova (GPT): será apagado tudo",
     "reset": "Desfazer alterações",
@@ -243,21 +243,21 @@
     "atEnd": "No fim",
     "deleteAll": "Eliminar todas",
     "required": "Necessárias:",
-    "manualHint": "Crie as partições no espaço livre.",
+    "manualHint": "Cria as partições no espaço livre.",
     "resize": "Redimensionar",
     "resized": "Reduzida de {from}; os dados são mantidos.",
     "resizeLimits": "De {min} a {max}",
     "noShrinkRoom": "Esta partição não pode ser reduzida: está quase cheia."
   },
   "user": {
-    "account": "A sua conta",
+    "account": "A tua conta",
     "fullName": "Nome completo",
     "login": "Nome de utilizador",
     "loginHint": "Para iniciar sessão. Minúsculas, números, - e _",
     "hostname": "Nome do computador",
     "hostnameHint": "Como o computador será visto na rede",
     "password": "Palavra-passe",
-    "repeat": "Repita a palavra-passe",
+    "repeat": "Repete a palavra-passe",
     "sameRoot": "Usar a mesma palavra-passe para o administrador (root)",
     "rootPassword": "Palavra-passe de root",
     "show": "Mostrar",
@@ -268,11 +268,11 @@
       "3": "Forte"
     },
     "problems": {
-      "loginEmpty": "Escreva um nome de utilizador",
+      "loginEmpty": "Escreve um nome de utilizador",
       "loginChars": "Só minúsculas, números, - e _, a começar por uma letra",
       "loginLong": "No máximo 32 caracteres",
       "loginReserved": "Esse nome já é usado pelo sistema",
-      "hostnameEmpty": "Escreva um nome para o computador",
+      "hostnameEmpty": "Escreve um nome para o computador",
       "hostnameChars": "Só letras, números e -, sem começar nem acabar em -",
       "hostnameLong": "No máximo 63 caracteres",
       "mismatch": "As palavras-passe não coincidem"
@@ -286,7 +286,7 @@
     "yes": "Sim",
     "no": "Não",
     "root": "Administrador (root)",
-    "rootSame": "A mesma palavra-passe da sua conta",
+    "rootSame": "A mesma palavra-passe da tua conta",
     "rootOwn": "Palavra-passe própria",
     "swapPlain": "Swap de 8 GiB",
     "swapHibernate": "Swap com hibernação",
@@ -326,7 +326,7 @@
     "welcome": {
       "label": "Boas-vindas",
       "title": "Boas-vindas",
-      "subtitle": "Escolha o seu idioma e verifique se o computador está pronto"
+      "subtitle": "Escolhe o teu idioma e verifica se o computador está pronto"
     },
     "location": {
       "label": "Localização",
@@ -351,28 +351,28 @@
     "user": {
       "label": "Utilizador",
       "title": "Utilizador",
-      "subtitle": "A sua conta e o nome do computador"
+      "subtitle": "A tua conta e o nome do computador"
     },
     "summary": {
       "label": "Resumo",
       "title": "Resumo",
-      "subtitle": "Reveja tudo antes de a instalação começar"
+      "subtitle": "Revê tudo antes de a instalação começar"
     },
     "install": {
       "label": "Instalação",
       "title": "A instalar o Soplos Linux",
-      "subtitle": "Demora alguns minutos. Mantenha o computador ligado à internet"
+      "subtitle": "Demora alguns minutos. Mantém o computador ligado à internet"
     },
     "finished": {
       "label": "Fim",
       "title": "Instalação concluída",
-      "subtitle": "O Soplos Linux está instalado no seu computador"
+      "subtitle": "O Soplos Linux está instalado no teu computador"
     }
   },
   "finished": {
-    "done": "O {name} está instalado no seu computador.",
-    "restart": "Reinicie para começar a usá-lo. Também pode continuar na sessão live e reiniciar quando quiser.",
-    "media": "Quando o computador se desligar, retire a pen USB ou o DVD de instalação.",
-    "welcome": "No primeiro início de sessão abre-se o Soplos Welcome, com os controladores, as atualizações e tudo o necessário para configurar o computador à sua maneira."
+    "done": "O {name} está instalado no teu computador.",
+    "restart": "Reinicia para começar a usá-lo. Também podes continuar na sessão live e reiniciar quando quiseres.",
+    "media": "Quando o computador se desligar, retira a pen USB ou o DVD de instalação.",
+    "welcome": "No primeiro início de sessão abre-se o Soplos Welcome, com os controladores, as atualizações e tudo o necessário para configurar o computador à tua maneira."
   }
 }

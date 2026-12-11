@@ -1,39 +1,39 @@
 {
   "kicker": "Bienvenue dans",
-  "introText": "Pendant l’installation, découvrez les outils qui vous accompagneront.",
+  "introText": "Pendant l’installation, découvre les outils qui t’accompagneront.",
   "editions": {
     "tyron": "Xfce, <b>léger et rapide</b>.",
-    "tyson": "Plasma, <b>puissant et à votre mesure</b>.",
+    "tyson": "Plasma, <b>puissant et à ta mesure</b>.",
     "boro": "GNOME, <b>épuré et moderne</b>."
   },
   "outroTitle": "Une famille.",
-  "outroText": "Tyron, Tyson et Boro partagent les mêmes outils. Soplos Welcome vous attend au premier démarrage.",
+  "outroText": "Tyron, Tyson et Boro partagent les mêmes outils. Soplos Welcome t’attend au premier démarrage.",
   "apps": {
     "welcome": {
       "cat": "Bienvenue",
-      "tag": "Votre ordinateur, <b>prêt à l’emploi</b>.",
-      "desc": "Un seul endroit pour mettre à jour le système, installer pilotes et noyaux, renforcer la sécurité et l’optimiser pour les jeux.",
+      "tag": "Ton ordinateur, <b>prêt à l’emploi</b>.",
+      "desc": "Un seul endroit pour mettre le système à jour, installer pilotes et noyaux, renforcer la sécurité et l’optimiser pour le jeu.",
       "chips": [
         "Mettre à jour",
         "Pilotes",
         "Sécurité",
-        "Jeux"
+        "Gaming"
       ]
     },
     "store": {
       "cat": "Logiciels",
-      "tag": "Tous les logiciels, <b>au même endroit</b>.",
-      "desc": "Trouvez, installez, mettez à jour et supprimez des applications APT, Flatpak, Snap et AppImage, et appliquez les mises à jour du micrologiciel avec fwupd.",
+      "tag": "Tous tes logiciels, <b>au même endroit</b>.",
+      "desc": "Trouve, installe, mets à jour et supprime des applications d’APT, Flatpak, Snap et AppImage, installe les pilotes de ta carte graphique et applique les mises à jour du micrologiciel avec fwupd.",
       "chips": [
         "APT · Flatpak · Snap",
-        "AppStream et Flathub",
+        "Pilotes",
         "Micrologiciel avec fwupd"
       ]
     },
     "theme-manager": {
       "cat": "Bureau · Tyron",
       "tag": "Des thèmes complets <b>pour Tyron</b>.",
-      "desc": "Le gestionnaire de thèmes de Xfce : appliquez, créez, exportez et importez des thèmes, parcourez les fonds d’écran et configurez le panneau.",
+      "desc": "Le gestionnaire de thèmes de Xfce : applique, crée, exporte et importe des thèmes de bureau, parcours les fonds d’écran et configure le panneau.",
       "chips": [
         "Galerie de thèmes",
         "Fonds d’écran",
@@ -42,18 +42,18 @@
     },
     "look-manager": {
       "cat": "Bureau · Tyson",
-      "tag": "L’apparence de Plasma, <b>à votre façon</b>.",
-      "desc": "Thèmes et disposition du bureau pour Tyson : ce que Theme Manager et Layout Switcher font sous Xfce et GNOME, désormais sous Plasma.",
+      "tag": "L’apparence de Plasma, <b>à ta façon</b>.",
+      "desc": "Le gestionnaire de thèmes et de disposition de Tyson : thèmes globaux, couleurs, icônes, panneau, bureaux virtuels et effets de Plasma.",
       "chips": [
         "Thèmes",
-        "Disposition",
-        "Plasma"
+        "Panneau",
+        "Effets"
       ]
     },
     "layout-switcher": {
       "cat": "Bureau · Boro",
       "tag": "Quatre bureaux GNOME, <b>un seul clic</b>.",
-      "desc": "Soplos, Dock, Tiling et GNOME. Il installe les extensions manquantes et applique les réglages de chaque disposition.",
+      "desc": "Soplos, Dock, Tiling et GNOME. Installe les extensions manquantes et applique les réglages de chaque disposition.",
       "chips": [
         "Soplos",
         "Dock",
@@ -62,19 +62,19 @@
       ]
     },
     "gaming-panel": {
-      "cat": "Jeux",
+      "cat": "Gaming",
       "tag": "Les performances, <b>instantanément</b>.",
-      "desc": "Un panneau superposé qui s’ouvre avec Ctrl+Maj+G et contrôle GameMode en direct pendant que vous jouez.",
+      "desc": "Un panneau en surimpression en jeu avec bibliothèque unifiée, surveillance matérielle en direct, configuration de MangoHud, profils GameMode et ordonnanceurs sched_ext.",
       "chips": [
-        "Ctrl+Maj+G",
-        "GameMode en direct",
-        "Boro · Tyson · Tyron"
+        "Surimpression · Bibliothèque",
+        "MangoHud & surveillance",
+        "Ordonnanceurs sched_ext"
       ]
     },
     "appimage-manager": {
       "cat": "Logiciels",
-      "tag": "Vos AppImage, <b>intégrées au bureau</b>.",
-      "desc": "Il les déplace vers ~/AppImages, extrait leur icône, crée l’entrée de menu et vérifie les mises à jour sur GitHub, GitLab ou Codeberg.",
+      "tag": "Tes AppImage, <b>intégrées au bureau</b>.",
+      "desc": "Les déplace dans ~/AppImages, extrait leur icône, crée l’entrée de menu et vérifie les mises à jour sur GitHub, GitLab ou Codeberg.",
       "chips": [
         "Entrée de menu",
         "Icône et métadonnées",
@@ -84,37 +84,57 @@
     "webapp-manager": {
       "cat": "Bureau",
       "tag": "N’importe quel site, <b>comme une application</b>.",
-      "desc": "Transforme un site en application : sa propre fenêtre, sa propre icône dans la barre et un profil de navigateur isolé.",
+      "desc": "Transforme un site en application à part entière : sa propre fenêtre, sa propre icône dans la barre et un profil de navigateur isolé.",
       "chips": [
         "Fenêtre propre",
         "Profil isolé",
-        "Votre navigateur"
+        "Ton navigateur"
       ]
     },
     "kernel-installer": {
       "cat": "Système",
-      "tag": "Téléchargez, corrigez <b>et installez le noyau</b>.",
-      "desc": "Un assistant graphique qui mène le noyau Linux du code source jusqu’à votre démarrage.",
+      "tag": "Compile, installe <b>et signe ton noyau</b>.",
+      "desc": "Compile ton propre noyau avec un assistant ou installe ceux déjà prêts de Soplos, Debian, XanMod et Liquorix, et configure Secure Boot pas à pas.",
       "chips": [
-        "Télécharger",
-        "Corriger",
-        "Compiler et installer"
+        "Compiler",
+        "Noyaux prêts",
+        "Secure Boot"
       ]
     },
     "grub-editor": {
       "cat": "Démarrage",
       "tag": "Le chargeur d’amorçage, <b>sans toucher un fichier</b>.",
-      "desc": "Choisissez l’entrée par défaut et le délai, modifiez les paramètres du noyau et changez l’apparence du menu.",
+      "desc": "Choisis l’entrée par défaut et le délai, modifie les paramètres du noyau et change l’apparence du menu.",
       "chips": [
         "Paramètres du noyau",
         "Thèmes et fonds",
         "Couleurs et polices"
       ]
     },
+    "systemd-boot-editor": {
+      "cat": "Démarrage",
+      "tag": "systemd-boot, <b>simple et signé</b>.",
+      "desc": "Choisis l’entrée par défaut, le délai et la taille du texte du menu, modifie les paramètres du noyau et ajoute tes propres entrées. Seuls des fichiers texte changent : les noyaux signés restent intacts.",
+      "chips": [
+        "Paramètres du noyau",
+        "Entrées personnelles",
+        "Compatible Secure Boot"
+      ]
+    },
+    "limine-editor": {
+      "cat": "Démarrage",
+      "tag": "Limine, <b>configuré en quelques clics</b>.",
+      "desc": "Choisis l’entrée par défaut et le délai, modifie les paramètres du noyau, ajoute tes propres entrées et change le fond et les couleurs du menu. Avec Secure Boot, la signature est vérifiée après chaque changement.",
+      "chips": [
+        "Paramètres du noyau",
+        "Fond et couleurs",
+        "Secure Boot"
+      ]
+    },
     "plymouth-manager": {
       "cat": "Démarrage",
-      "tag": "L’écran de démarrage, <b>à votre goût</b>.",
-      "desc": "Une galerie de thèmes avec un vrai aperçu, l’installation depuis un fichier et la suppression de ceux dont vous ne voulez plus.",
+      "tag": "L’écran de démarrage, <b>à ton goût</b>.",
+      "desc": "Une galerie de thèmes avec un vrai aperçu, l’installation depuis un fichier et la suppression de ceux dont tu ne veux plus.",
       "chips": [
         "Vrai aperçu",
         "Installer depuis un fichier",
@@ -124,7 +144,7 @@
     "repo-selector": {
       "cat": "Système",
       "tag": "Les dépôts APT <b>sous contrôle</b>.",
-      "desc": "Activez ou désactivez des dépôts, passez les .list en DEB822, trouvez le miroir le plus rapide avec un vrai test et gérez les clés GPG.",
+      "desc": "Active ou désactive des dépôts, convertis les .list en DEB822, trouve le miroir le plus rapide avec un vrai test et gère les clés GPG.",
       "chips": [
         "DEB822",
         "Test de vitesse",
@@ -134,21 +154,21 @@
     "system-service": {
       "cat": "Système",
       "tag": "Les services systemd, <b>sans ligne de commande</b>.",
-      "desc": "Démarrez, arrêtez et activez services et minuteurs, lisez les journaux et découvrez ce qui ralentit le démarrage. Chaque changement peut être annulé.",
+      "desc": "Démarre, arrête et active services et minuteurs, lis les journaux et découvre ce qui ralentit le démarrage. Chaque changement peut être annulé.",
       "chips": [
         "Services et minuteurs",
         "Journaux",
-        "Annuler"
+        "Annuler les changements"
       ]
     },
     "sys-cleaner": {
       "cat": "Maintenance",
-      "tag": "Récupérez de l’espace, <b>seulement ce que vous confirmez</b>.",
-      "desc": "Il cherche caches, journaux, fichiers temporaires, restes de Flatpak et Snap et anciens noyaux, et explique chaque élément avant de supprimer.",
+      "tag": "Libère de l’espace, <b>seulement ce que tu confirmes</b>.",
+      "desc": "Trouve les caches, journaux, fichiers temporaires, restes de Flatpak et Snap et anciens noyaux, et explique ce qu’est chacun avant de supprimer.",
       "chips": [
         "Caches et journaux",
         "Anciens noyaux",
-        "Vous décidez"
+        "Tu décides"
       ]
     }
   },
@@ -185,8 +205,8 @@
       },
       {
         "cat": "Tyron · Xfce",
-        "tag": "Classique <b>et à votre façon</b>.",
-        "desc": "Le panneau, le menu et le bureau de toujours, entièrement configurables : avec Theme Manager, vous changez le thème complet, les fonds et le panneau en un instant.",
+        "tag": "Classique <b>et à ta façon</b>.",
+        "desc": "Le panneau, le menu et le bureau de toujours, entièrement configurables : avec Theme Manager, tu changes le thème complet, les fonds et le panneau en un instant.",
         "chips": [
           "Panneau sur mesure",
           "Theme Manager",
@@ -207,7 +227,7 @@
       },
       {
         "cat": "Tyson · KDE Plasma",
-        "tag": "Votre bureau, <b>pièce par pièce</b>.",
+        "tag": "Ton bureau, <b>pièce par pièce</b>.",
         "desc": "Panneaux, thèmes, icônes et disposition : Look Manager réunit en un seul endroit tout ce qui fait de Plasma un bureau sur mesure.",
         "chips": [
           "Look Manager",
@@ -220,7 +240,7 @@
       {
         "cat": "Boro · GNOME",
         "tag": "Épuré, <b>sans distractions</b>.",
-        "desc": "GNOME met l’accent sur ce que vous faites : une vue d’ensemble des activités pour tout trouver, des espaces de travail dynamiques et des gestes du pavé tactile.",
+        "desc": "GNOME met l’accent sur ce que tu fais : une vue d’ensemble des activités pour tout trouver, des espaces de travail dynamiques et des gestes du pavé tactile.",
         "chips": [
           "Activités",
           "Espaces de travail",
@@ -230,7 +250,7 @@
       {
         "cat": "Boro · GNOME",
         "tag": "Quatre bureaux <b>en un</b>.",
-        "desc": "Avec Layout Switcher, choisissez entre Soplos, Dock, Tiling et GNOME pur : du bureau traditionnel à la mosaïque, en un clic.",
+        "desc": "Avec Layout Switcher, choisis entre Soplos, Dock, Tiling et GNOME pur : du bureau traditionnel à la mosaïque, en un clic.",
         "chips": [
           "Soplos",
           "Dock",

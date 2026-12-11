@@ -1,59 +1,59 @@
 {
   "kicker": "Bun venit în",
-  "introText": "Cât timp se instalează, descoperiți instrumentele care vă vor însoți.",
+  "introText": "Cât timp se instalează, descoperă instrumentele care te vor însoți.",
   "editions": {
     "tyron": "Xfce, <b>ușor și rapid</b>.",
-    "tyson": "Plasma, <b>puternic și pe măsura dvs.</b>",
+    "tyson": "Plasma, <b>puternic și pe măsura ta</b>.",
     "boro": "GNOME, <b>curat și modern</b>."
   },
   "outroTitle": "O familie.",
-  "outroText": "Tyron, Tyson și Boro au aceleași instrumente. Soplos Welcome vă așteaptă la prima pornire.",
+  "outroText": "Tyron, Tyson și Boro au aceleași instrumente. Soplos Welcome te așteaptă la prima pornire.",
   "apps": {
     "welcome": {
       "cat": "Bun venit",
-      "tag": "Computerul dvs., <b>pregătit</b>.",
-      "desc": "Un singur loc pentru a actualiza sistemul, a instala drivere și nuclee, a întări securitatea și a-l optimiza pentru jocuri.",
+      "tag": "Calculatorul tău, <b>gata de lucru</b>.",
+      "desc": "Un singur loc pentru a actualiza sistemul, a instala drivere și kerneluri, a întări securitatea și a-l optimiza pentru jocuri.",
       "chips": [
         "Actualizare",
         "Drivere",
         "Securitate",
-        "Jocuri"
+        "Gaming"
       ]
     },
     "store": {
       "cat": "Software",
       "tag": "Tot software-ul, <b>într-un singur loc</b>.",
-      "desc": "Găsiți, instalați, actualizați și eliminați aplicații din APT, Flatpak, Snap și AppImage și aplicați actualizări de firmware cu fwupd.",
+      "desc": "Găsește, instalează, actualizează și elimină aplicații din APT, Flatpak, Snap și AppImage, instalează driverele plăcii video și aplică actualizări de firmware cu fwupd.",
       "chips": [
         "APT · Flatpak · Snap",
-        "AppStream și Flathub",
+        "Drivere",
         "Firmware cu fwupd"
       ]
     },
     "theme-manager": {
       "cat": "Desktop · Tyron",
       "tag": "Teme complete <b>pentru Tyron</b>.",
-      "desc": "Managerul de teme Xfce: aplicați, creați, exportați și importați teme, răsfoiți imagini de fundal și configurați panoul.",
+      "desc": "Managerul de teme al Xfce: aplică, creează, exportă și importă teme de desktop, răsfoiește imagini de fundal și configurează panoul.",
       "chips": [
         "Galerie de teme",
-        "Fundaluri",
+        "Imagini de fundal",
         "Panou"
       ]
     },
     "look-manager": {
       "cat": "Desktop · Tyson",
-      "tag": "Aspectul Plasma, <b>cum vreți dvs.</b>",
-      "desc": "Teme și aranjarea desktopului pentru Tyson: ce fac Theme Manager și Layout Switcher în Xfce și GNOME, acum în Plasma.",
+      "tag": "Aspectul Plasma, <b>în felul tău</b>.",
+      "desc": "Managerul de teme și dispunere al Tyson: teme globale, culori, pictograme, panou, desktopuri virtuale și efecte Plasma.",
       "chips": [
         "Teme",
-        "Aranjare",
-        "Plasma"
+        "Panou",
+        "Efecte"
       ]
     },
     "layout-switcher": {
       "cat": "Desktop · Boro",
       "tag": "Patru desktopuri GNOME, <b>un singur clic</b>.",
-      "desc": "Soplos, Dock, Tiling și GNOME. Instalează extensiile lipsă și aplică setările fiecărei aranjări.",
+      "desc": "Soplos, Dock, Tiling și GNOME. Instalează extensiile care lipsesc și aplică setările fiecărei dispuneri.",
       "chips": [
         "Soplos",
         "Dock",
@@ -62,19 +62,19 @@
       ]
     },
     "gaming-panel": {
-      "cat": "Jocuri",
+      "cat": "Gaming",
       "tag": "Performanță, <b>pe loc</b>.",
-      "desc": "Un panou suprapus care se deschide cu Ctrl+Shift+G și controlează GameMode în timp real cât jucați.",
+      "desc": "Un panou suprapus în joc cu bibliotecă unificată, monitor hardware în timp real, configurare MangoHud, profiluri GameMode și planificatoare sched_ext.",
       "chips": [
-        "Ctrl+Shift+G",
-        "GameMode în timp real",
-        "Boro · Tyson · Tyron"
+        "Suprapunere · Bibliotecă",
+        "MangoHud și monitor",
+        "Planificatoare sched_ext"
       ]
     },
     "appimage-manager": {
       "cat": "Software",
-      "tag": "AppImage-urile dvs., <b>integrate în desktop</b>.",
-      "desc": "Le mută în ~/AppImages, extrage pictograma, creează intrarea din meniu și caută actualizări pe GitHub, GitLab sau Codeberg.",
+      "tag": "AppImage-urile tale, <b>integrate în desktop</b>.",
+      "desc": "Le mută în ~/AppImages, le extrage pictograma, creează intrarea în meniu și caută actualizări pe GitHub, GitLab sau Codeberg.",
       "chips": [
         "Intrare în meniu",
         "Pictogramă și metadate",
@@ -88,33 +88,53 @@
       "chips": [
         "Fereastră proprie",
         "Profil izolat",
-        "Browserul dvs."
+        "Browserul tău"
       ]
     },
     "kernel-installer": {
       "cat": "Sistem",
-      "tag": "Descărcați, aplicați patch-uri <b>și instalați nucleul</b>.",
-      "desc": "Un asistent grafic care duce nucleul Linux de la codul sursă până la pornirea sistemului.",
+      "tag": "Compilează, instalează <b>și semnează kernelul</b>.",
+      "desc": "Compilează-ți propriul kernel cu un asistent sau instalează-le pe cele gata făcute de Soplos, Debian, XanMod și Liquorix, și configurează Secure Boot pas cu pas.",
       "chips": [
-        "Descărcare",
-        "Patch-uri",
-        "Compilare și instalare"
+        "Compilare",
+        "Kerneluri gata făcute",
+        "Secure Boot"
       ]
     },
     "grub-editor": {
       "cat": "Pornire",
-      "tag": "Programul de pornire, <b>fără a atinge vreun fișier</b>.",
-      "desc": "Alegeți intrarea implicită și timpul de așteptare, editați parametrii nucleului și schimbați aspectul meniului.",
+      "tag": "Încărcătorul de pornire, <b>fără să atingi vreun fișier</b>.",
+      "desc": "Alege intrarea implicită și timpul de așteptare, editează parametrii kernelului și schimbă aspectul meniului.",
       "chips": [
-        "Parametrii nucleului",
+        "Parametrii kernelului",
         "Teme și fundaluri",
         "Culori și fonturi"
       ]
     },
+    "systemd-boot-editor": {
+      "cat": "Pornire",
+      "tag": "systemd-boot, <b>simplu și semnat</b>.",
+      "desc": "Alege intrarea implicită, timpul de așteptare și mărimea textului din meniu, editează parametrii kernelului și adaugă intrări proprii. Se schimbă doar fișiere text, așa că kernelurile semnate rămân neatinse.",
+      "chips": [
+        "Parametrii kernelului",
+        "Intrări proprii",
+        "Compatibil cu Secure Boot"
+      ]
+    },
+    "limine-editor": {
+      "cat": "Pornire",
+      "tag": "Limine, <b>configurat în câteva clicuri</b>.",
+      "desc": "Alege intrarea implicită și timpul de așteptare, editează parametrii kernelului, adaugă intrări proprii și schimbă fundalul și culorile meniului. Cu Secure Boot, semnătura este verificată după fiecare modificare.",
+      "chips": [
+        "Parametrii kernelului",
+        "Fundal și culori",
+        "Secure Boot"
+      ]
+    },
     "plymouth-manager": {
       "cat": "Pornire",
-      "tag": "Ecranul de pornire, <b>după gustul dvs.</b>",
-      "desc": "Galerie de teme cu previzualizare reală, instalare din fișier și ștergerea celor pe care nu le mai vreți.",
+      "tag": "Ecranul de pornire, <b>după gustul tău</b>.",
+      "desc": "O galerie de teme cu previzualizare reală, instalare dintr-un fișier și ștergerea celor pe care nu le mai vrei.",
       "chips": [
         "Previzualizare reală",
         "Instalare din fișier",
@@ -124,7 +144,7 @@
     "repo-selector": {
       "cat": "Sistem",
       "tag": "Depozitele APT <b>sub control</b>.",
-      "desc": "Activați sau dezactivați depozite, treceți fișierele .list la DEB822, găsiți cea mai rapidă oglindă cu un test real și gestionați cheile GPG.",
+      "desc": "Activează sau dezactivează depozite, convertește fișierele .list în DEB822, găsește cea mai rapidă oglindă cu un test real și gestionează cheile GPG.",
       "chips": [
         "DEB822",
         "Test de viteză",
@@ -134,31 +154,31 @@
     "system-service": {
       "cat": "Sistem",
       "tag": "Servicii systemd, <b>fără linie de comandă</b>.",
-      "desc": "Porniți, opriți și activați servicii și temporizatoare, citiți jurnalele și aflați ce încetinește pornirea. Orice schimbare se poate anula.",
+      "desc": "Pornește, oprește și activează servicii și temporizatoare, citește jurnalele și află ce încetinește pornirea. Orice modificare poate fi anulată.",
       "chips": [
         "Servicii și temporizatoare",
         "Jurnale",
-        "Anulare"
+        "Anularea modificărilor"
       ]
     },
     "sys-cleaner": {
       "cat": "Întreținere",
-      "tag": "Recuperați spațiu, <b>doar ce confirmați</b>.",
-      "desc": "Caută cache-uri, jurnale, fișiere temporare, resturi Flatpak și Snap și nuclee vechi și explică fiecare element înainte de ștergere.",
+      "tag": "Eliberează spațiu, <b>doar ce confirmi</b>.",
+      "desc": "Găsește cache-uri, jurnale, fișiere temporare, resturi de Flatpak și Snap și kerneluri vechi, și explică ce este fiecare înainte de ștergere.",
       "chips": [
         "Cache și jurnale",
-        "Nuclee vechi",
-        "Dvs. decideți"
+        "Kerneluri vechi",
+        "Tu decizi"
       ]
     }
   },
   "soplos": {
     "cat": "Distribuția",
     "tag": "Debian, <b>gata de folosit</b>.",
-    "desc": "Baza stabilă Debian cu nuclee proprii, instantanee Timeshift pe btrfs și trei desktopuri care au aceleași instrumente.",
+    "desc": "Baza stabilă Debian cu kerneluri proprii, instantanee Timeshift pe btrfs și trei desktopuri care au aceleași instrumente.",
     "chips": [
       "Bază Debian",
-      "Nuclee Soplos",
+      "Kerneluri Soplos",
       "Timeshift și btrfs",
       "GRUB · systemd-boot · Limine"
     ]
@@ -185,8 +205,8 @@
       },
       {
         "cat": "Tyron · Xfce",
-        "tag": "Clasic <b>și după gustul dvs.</b>",
-        "desc": "Panoul, meniul și desktopul obișnuite, toate configurabile: cu Theme Manager schimbați într-o clipă tema completă, fundalurile și panoul.",
+        "tag": "Clasic <b>și după gustul tău</b>.",
+        "desc": "Panoul, meniul și desktopul obișnuite, toate configurabile: cu Theme Manager schimbi într-o clipă tema completă, fundalurile și panoul.",
         "chips": [
           "Panou pe măsură",
           "Theme Manager",
@@ -207,8 +227,8 @@
       },
       {
         "cat": "Tyson · KDE Plasma",
-        "tag": "Desktopul dvs., <b>bucată cu bucată</b>.",
-        "desc": "Panouri, teme, pictograme și aranjare: Look Manager adună într-un singur loc tot ce face din Plasma un desktop pe măsura dvs.",
+        "tag": "Desktopul tău, <b>bucată cu bucată</b>.",
+        "desc": "Panouri, teme, pictograme și aranjare: Look Manager adună într-un singur loc tot ce face din Plasma un desktop pe măsura ta.",
         "chips": [
           "Look Manager",
           "Teme",
@@ -220,7 +240,7 @@
       {
         "cat": "Boro · GNOME",
         "tag": "Curat, <b>fără distrageri</b>.",
-        "desc": "GNOME pune accentul pe ce faceți: o privire de ansamblu a activităților pentru a găsi totul, spații de lucru dinamice și gesturi pe touchpad.",
+        "desc": "GNOME pune accentul pe ce faci: o privire de ansamblu a activităților pentru a găsi totul, spații de lucru dinamice și gesturi pe touchpad.",
         "chips": [
           "Activități",
           "Spații de lucru",
@@ -230,7 +250,7 @@
       {
         "cat": "Boro · GNOME",
         "tag": "Patru desktopuri <b>într-unul</b>.",
-        "desc": "Cu Layout Switcher alegeți între Soplos, Dock, Tiling și GNOME pur: de la desktopul tradițional la mozaic, cu un clic.",
+        "desc": "Cu Layout Switcher alegi între Soplos, Dock, Tiling și GNOME pur: de la desktopul tradițional la mozaic, cu un clic.",
         "chips": [
           "Soplos",
           "Dock",

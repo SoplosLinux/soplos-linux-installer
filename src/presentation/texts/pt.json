@@ -1,53 +1,53 @@
 {
   "kicker": "Bem-vindo ao",
-  "introText": "Enquanto instala, conheça as ferramentas que o vão acompanhar.",
+  "introText": "Enquanto instala, conhece as ferramentas que te vão acompanhar.",
   "editions": {
     "tyron": "Xfce, <b>leve e rápido</b>.",
-    "tyson": "Plasma, <b>poderoso e à sua medida</b>.",
+    "tyson": "Plasma, <b>poderoso e à tua medida</b>.",
     "boro": "GNOME, <b>limpo e moderno</b>."
   },
   "outroTitle": "Uma família.",
-  "outroText": "Tyron, Tyson e Boro partilham as mesmas ferramentas. O Soplos Welcome espera por si no primeiro arranque.",
+  "outroText": "Tyron, Tyson e Boro partilham as mesmas ferramentas. O Soplos Welcome espera por ti no primeiro arranque.",
   "apps": {
     "welcome": {
       "cat": "Boas-vindas",
-      "tag": "O seu computador, <b>pronto a usar</b>.",
-      "desc": "Um único lugar para atualizar o sistema, instalar controladores e kernels, reforçar a segurança e otimizar para jogos.",
+      "tag": "O teu computador, <b>pronto a usar</b>.",
+      "desc": "Um único lugar para atualizar o sistema, instalar controladores e kernels, reforçar a segurança e otimizá-lo para jogos.",
       "chips": [
         "Atualizar",
         "Controladores",
         "Segurança",
-        "Jogos"
+        "Gaming"
       ]
     },
     "store": {
       "cat": "Software",
       "tag": "Todo o software, <b>num só lugar</b>.",
-      "desc": "Encontre, instale, atualize e remova aplicações de APT, Flatpak, Snap e AppImage, e aplique atualizações de firmware com o fwupd.",
+      "desc": "Encontra, instala, atualiza e remove aplicações de APT, Flatpak, Snap e AppImage, instala os controladores da tua placa gráfica e aplica atualizações de firmware com fwupd.",
       "chips": [
         "APT · Flatpak · Snap",
-        "AppStream e Flathub",
+        "Controladores",
         "Firmware com fwupd"
       ]
     },
     "theme-manager": {
       "cat": "Ambiente · Tyron",
       "tag": "Temas completos <b>para o Tyron</b>.",
-      "desc": "O gestor de temas do Xfce: aplique, crie, exporte e importe temas, explore fundos de ecrã e configure o painel.",
+      "desc": "O gestor de temas do Xfce: aplica, cria, exporta e importa temas do ambiente de trabalho, explora fundos de ecrã e configura o painel.",
       "chips": [
         "Galeria de temas",
-        "Fundos",
+        "Fundos de ecrã",
         "Painel"
       ]
     },
     "look-manager": {
       "cat": "Ambiente · Tyson",
-      "tag": "O aspeto do Plasma, <b>à sua maneira</b>.",
-      "desc": "Temas e disposição do ambiente para o Tyson: o que o Theme Manager e o Layout Switcher fazem no Xfce e no GNOME, agora no Plasma.",
+      "tag": "O aspeto do Plasma, <b>à tua maneira</b>.",
+      "desc": "O gestor de temas e disposição do Tyson: temas globais, cores, ícones, painel, áreas de trabalho virtuais e efeitos do Plasma.",
       "chips": [
         "Temas",
-        "Disposição",
-        "Plasma"
+        "Painel",
+        "Efeitos"
       ]
     },
     "layout-switcher": {
@@ -62,21 +62,21 @@
       ]
     },
     "gaming-panel": {
-      "cat": "Jogos",
+      "cat": "Gaming",
       "tag": "Desempenho, <b>num instante</b>.",
-      "desc": "Um painel sobreposto que abre com Ctrl+Shift+G e controla o GameMode ao vivo enquanto joga.",
+      "desc": "Um painel sobreposto no jogo com biblioteca unificada, monitor de hardware em tempo real, configuração do MangoHud, perfis de GameMode e agendadores sched_ext.",
       "chips": [
-        "Ctrl+Shift+G",
-        "GameMode ao vivo",
-        "Boro · Tyson · Tyron"
+        "Sobreposição · Biblioteca",
+        "MangoHud e monitor",
+        "Agendadores sched_ext"
       ]
     },
     "appimage-manager": {
       "cat": "Software",
-      "tag": "As suas AppImage, <b>integradas no ambiente</b>.",
-      "desc": "Move-as para ~/AppImages, extrai o ícone, cria a entrada de menu e procura atualizações no GitHub, GitLab ou Codeberg.",
+      "tag": "As tuas AppImage, <b>integradas no ambiente de trabalho</b>.",
+      "desc": "Move-as para ~/AppImages, extrai o ícone, cria a entrada no menu e procura atualizações no GitHub, GitLab ou Codeberg.",
       "chips": [
-        "Entrada de menu",
+        "Entrada no menu",
         "Ícone e metadados",
         "Atualizações"
       ]
@@ -84,47 +84,67 @@
     "webapp-manager": {
       "cat": "Ambiente",
       "tag": "Qualquer site, <b>como aplicação</b>.",
-      "desc": "Transforma um site numa aplicação própria: janela própria, ícone próprio na barra e perfil de navegador isolado.",
+      "desc": "Transforma um site na sua própria aplicação: janela própria, ícone próprio na barra e perfil de navegador isolado.",
       "chips": [
         "Janela própria",
         "Perfil isolado",
-        "O seu navegador"
+        "O teu navegador"
       ]
     },
     "kernel-installer": {
       "cat": "Sistema",
-      "tag": "Transfira, aplique patches <b>e instale o kernel</b>.",
-      "desc": "Um assistente gráfico que leva o kernel Linux do código-fonte até ao seu arranque.",
+      "tag": "Compila, instala <b>e assina o teu kernel</b>.",
+      "desc": "Compila o teu próprio kernel com um assistente ou instala os já prontos da Soplos, Debian, XanMod e Liquorix, e configura o Secure Boot passo a passo.",
       "chips": [
-        "Transferir",
-        "Aplicar patches",
-        "Compilar e instalar"
+        "Compilar",
+        "Kernels prontos",
+        "Secure Boot"
       ]
     },
     "grub-editor": {
       "cat": "Arranque",
       "tag": "O gestor de arranque, <b>sem tocar num ficheiro</b>.",
-      "desc": "Escolha a entrada predefinida e o tempo de espera, edite os parâmetros do kernel e mude o aspeto do menu.",
+      "desc": "Escolhe a entrada predefinida e o tempo de espera, edita os parâmetros do kernel e muda o aspeto do menu.",
       "chips": [
         "Parâmetros do kernel",
         "Temas e fundos",
         "Cores e tipos de letra"
       ]
     },
+    "systemd-boot-editor": {
+      "cat": "Arranque",
+      "tag": "systemd-boot, <b>simples e assinado</b>.",
+      "desc": "Escolhe a entrada predefinida, o tempo de espera e o tamanho do texto do menu, edita os parâmetros do kernel e adiciona as tuas próprias entradas. Só mudam ficheiros de texto, por isso os kernels assinados ficam como estão.",
+      "chips": [
+        "Parâmetros do kernel",
+        "Entradas próprias",
+        "Compatível com Secure Boot"
+      ]
+    },
+    "limine-editor": {
+      "cat": "Arranque",
+      "tag": "Limine, <b>configurado em poucos cliques</b>.",
+      "desc": "Escolhe a entrada predefinida e o tempo de espera, edita os parâmetros do kernel, adiciona as tuas próprias entradas e muda o fundo e as cores do menu. Com o Secure Boot, a assinatura é verificada após cada alteração.",
+      "chips": [
+        "Parâmetros do kernel",
+        "Fundo e cores",
+        "Secure Boot"
+      ]
+    },
     "plymouth-manager": {
       "cat": "Arranque",
-      "tag": "O ecrã de arranque, <b>ao seu gosto</b>.",
-      "desc": "Galeria de temas com pré-visualização real, instalação a partir de ficheiro e remoção dos que já não quer.",
+      "tag": "O ecrã de arranque, <b>ao teu gosto</b>.",
+      "desc": "Uma galeria de temas com pré-visualização real, instalação a partir de um ficheiro e remoção dos que já não queres.",
       "chips": [
         "Pré-visualização real",
-        "Instalar de ficheiro",
+        "Instalar a partir de ficheiro",
         "X11 e Wayland"
       ]
     },
     "repo-selector": {
       "cat": "Sistema",
       "tag": "Repositórios APT <b>sob controlo</b>.",
-      "desc": "Ative ou desative repositórios, converta os .list para DEB822, encontre o espelho mais rápido com um teste real e gira as chaves GPG.",
+      "desc": "Ativa ou desativa repositórios, converte os .list para DEB822, encontra o espelho mais rápido com um teste real e gere as chaves GPG.",
       "chips": [
         "DEB822",
         "Teste de velocidade",
@@ -134,21 +154,21 @@
     "system-service": {
       "cat": "Sistema",
       "tag": "Serviços systemd, <b>sem linha de comandos</b>.",
-      "desc": "Inicie, pare e ative serviços e temporizadores, leia os registos e descubra o que atrasa o arranque. Cada alteração pode ser desfeita.",
+      "desc": "Inicia, para e ativa serviços e temporizadores, lê os registos e descobre o que torna o arranque lento. Cada alteração pode ser desfeita.",
       "chips": [
         "Serviços e temporizadores",
         "Registos",
-        "Desfazer"
+        "Desfazer alterações"
       ]
     },
     "sys-cleaner": {
       "cat": "Manutenção",
-      "tag": "Recupere espaço, <b>só o que confirmar</b>.",
-      "desc": "Procura caches, registos, ficheiros temporários, restos de Flatpak e Snap e kernels antigos, e explica cada coisa antes de apagar.",
+      "tag": "Recupera espaço, <b>só o que confirmares</b>.",
+      "desc": "Procura caches, registos, ficheiros temporários, restos de Flatpak e Snap e kernels antigos, e explica o que é cada um antes de apagar.",
       "chips": [
         "Caches e registos",
         "Kernels antigos",
-        "Decide você"
+        "Tu decides"
       ]
     }
   },
@@ -185,8 +205,8 @@
       },
       {
         "cat": "Tyron · Xfce",
-        "tag": "Clássico <b>e à sua maneira</b>.",
-        "desc": "O painel, o menu e o ambiente de sempre, e tudo configurável: com o Theme Manager muda o tema completo, os fundos e o painel num instante.",
+        "tag": "Clássico <b>e à tua maneira</b>.",
+        "desc": "O painel, o menu e o ambiente de sempre, e tudo configurável: com o Theme Manager mudas o tema completo, os fundos e o painel num instante.",
         "chips": [
           "Painel à medida",
           "Theme Manager",
@@ -207,8 +227,8 @@
       },
       {
         "cat": "Tyson · KDE Plasma",
-        "tag": "O seu ambiente, <b>peça a peça</b>.",
-        "desc": "Painéis, temas, ícones e disposição: o Look Manager reúne num só lugar tudo o que faz do Plasma um ambiente à sua medida.",
+        "tag": "O teu ambiente, <b>peça a peça</b>.",
+        "desc": "Painéis, temas, ícones e disposição: o Look Manager reúne num só lugar tudo o que faz do Plasma um ambiente à tua medida.",
         "chips": [
           "Look Manager",
           "Temas",
@@ -220,7 +240,7 @@
       {
         "cat": "Boro · GNOME",
         "tag": "Limpo, <b>sem distrações</b>.",
-        "desc": "O GNOME põe o foco no que faz: uma vista de atividades para encontrar tudo, áreas de trabalho dinâmicas e gestos do touchpad.",
+        "desc": "O GNOME põe o foco no que fazes: uma vista de atividades para encontrar tudo, áreas de trabalho dinâmicas e gestos do touchpad.",
         "chips": [
           "Atividades",
           "Áreas de trabalho",
@@ -230,7 +250,7 @@
       {
         "cat": "Boro · GNOME",
         "tag": "Quatro ambientes <b>num só</b>.",
-        "desc": "Com o Layout Switcher escolhe entre Soplos, Dock, Tiling e GNOME puro: do ambiente tradicional ao mosaico, com um clique.",
+        "desc": "Com o Layout Switcher escolhes entre Soplos, Dock, Tiling e GNOME puro: do ambiente tradicional ao mosaico, com um clique.",
         "chips": [
           "Soplos",
           "Dock",

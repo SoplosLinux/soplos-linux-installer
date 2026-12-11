@@ -31,7 +31,7 @@
   },
   "confirm": {
     "title": "Installation starten?",
-    "body": "Die für die Festplatte gewählten Änderungen werden jetzt vorgenommen und können nicht rückgängig gemacht werden. Stellen Sie sicher, dass Sie eine Kopie von allem haben, was Sie behalten möchten.",
+    "body": "Die für die Festplatte gewählten Änderungen werden jetzt vorgenommen und können nicht rückgängig gemacht werden. Stell sicher, dass du eine Kopie von allem hast, was du behalten möchtest.",
     "accept": "Installieren"
   },
   "update": {
@@ -41,11 +41,11 @@
     "later": "Ohne Aktualisierung fortfahren",
     "working": "Das Installationsprogramm wird aktualisiert. Es öffnet sich erneut, wenn es fertig ist.",
     "workingTitle": "Das Installationsprogramm wird aktualisiert",
-    "failed": "Das Installationsprogramm konnte nicht aktualisiert werden. Sie können es erneut versuchen oder mit dieser Version fortfahren."
+    "failed": "Das Installationsprogramm konnte nicht aktualisiert werden. Du kannst es erneut versuchen oder mit dieser Version fortfahren."
   },
   "welcome": {
     "greeting": "Willkommen bei Soplos Linux",
-    "intro": "Dieses Installationsprogramm kopiert Soplos Linux auf Ihren Computer, richtet den gewählten Bootloader ein und installiert die Treiber, die Ihre Hardware braucht.",
+    "intro": "Dieses Installationsprogramm kopiert Soplos Linux auf deinen Computer, richtet den gewählten Bootloader ein und installiert die Treiber, die deine Hardware braucht.",
     "language": "Sprache des Installationsprogramms",
     "checks": {
       "title": "Voraussetzungen",
@@ -64,7 +64,7 @@
       "internetFail": "Nicht verbunden. Sie wird benötigt, um die Treiber und Soplos Welcome herunterzuladen",
       "power": "Stromversorgung",
       "powerAc": "Am Netzteil angeschlossen",
-      "powerBattery": "Akkubetrieb. Schließen Sie das Ladegerät an: Wenn der Akku mitten in der Installation leer wird, startet das System nicht"
+      "powerBattery": "Akkubetrieb. Schließ das Ladegerät an: Wenn der Akku mitten in der Installation leer wird, startet das System nicht"
     }
   },
   "location": {
@@ -96,7 +96,7 @@
   },
   "bootloader": {
     "firmwareUefi": "Dieser Computer startet im UEFI-Modus",
-    "firmwareUefiDetail": "Sie können jeden der drei Bootloader wählen.",
+    "firmwareUefiDetail": "Du kannst jeden der drei Bootloader wählen.",
     "firmwareBios": "Dieser Computer startet im BIOS-Modus (Legacy)",
     "firmwareBiosDetail": "Mit BIOS funktionieren nur GRUB und Limine.",
     "grub": "Der übliche in Debian und Soplos. Er zeigt ein Menü mit allen Systemen des Computers.",
@@ -106,7 +106,7 @@
     "uefiAndBios": "UEFI und BIOS",
     "onlyUefi": "Nur UEFI",
     "secureBootMok": "Secure Boot mit MOK",
-    "secureBootNote": "Alle drei erlauben Secure Boot. GRUB und systemd-boot starten mit der Signatur von Debian, zum Beispiel mit einem Debian-Kernel. Limine wird mit Ihrem eigenen Schlüssel (MOK) über Soplos Kernel Installer signiert."
+    "secureBootNote": "Alle drei erlauben Secure Boot. GRUB und systemd-boot starten mit der Signatur von Debian, zum Beispiel mit einem Debian-Kernel. Limine wird mit deinem eigenen Schlüssel (MOK) über Soplos Kernel Installer signiert."
   },
   "kernel": {
     "mode": "Art der Installation",
@@ -151,14 +151,14 @@
       "alongsideDetail": "Verkleinert eine Partition und installiert Soplos im frei gewordenen Platz.",
       "alongsideUnavailable": "Keine Partition kann verkleinert werden.",
       "manual": "Manuell",
-      "manualDetail": "Sie bestimmen Partitionen, ihre Verwendung und Dateisysteme.",
-      "manualUnavailable": "Wählen Sie zuerst eine Festplatte."
+      "manualDetail": "Du bestimmst Partitionen, ihre Verwendung und Dateisysteme.",
+      "manualUnavailable": "Wähle zuerst eine Festplatte."
     },
     "shrinkWhich": "Zu verkleinernde Partition",
     "measuring": "Belegter Platz wird gemessen…",
     "shrinkErrors": {
-      "hibernated": "Windows ist im Ruhezustand oder hat den Schnellstart aktiv. Starten Sie Windows, deaktivieren Sie den Schnellstart und fahren Sie es vollständig herunter.",
-      "unreadable": "Der belegte Platz dieser Partition konnte nicht gemessen werden. Sie ist vielleicht beschädigt: prüfen Sie sie in ihrem System.",
+      "hibernated": "Windows ist im Ruhezustand oder hat den Schnellstart aktiv. Starte Windows, deaktiviere den Schnellstart und fahre es vollständig herunter.",
+      "unreadable": "Der belegte Platz dieser Partition konnte nicht gemessen werden. Sie ist vielleicht beschädigt: prüfe sie in ihrem System.",
       "unsupported": "Dieses Dateisystem kann nicht verkleinert werden.",
       "nosudo": "Die Partition konnte nicht gelesen werden: Administratorrechte sind nötig.",
       "full": "In dieser Partition ist nicht genug Platz frei, um Soplos zu installieren."
@@ -200,15 +200,15 @@
       "espSmall": "Mit diesem Bootloader muss die EFI-Partition mindestens so groß wie /boot sein.",
       "noBiosGrub": "BIOS mit GPT-Tabelle braucht eine BIOS-Boot-Partition (1 MiB).",
       "noLimineFat": "Limine unter BIOS braucht eine FAT32-Partition für /boot/limine.",
-      "needsFormat": "/, /boot, /home, /opt, /srv, /usr und /var brauchen ext4, btrfs, xfs, F2FS oder JFS: markieren Sie sie zum Formatieren.",
+      "needsFormat": "/, /boot, /home, /opt, /srv, /usr und /var brauchen ext4, btrfs, xfs, F2FS oder JFS: markiere sie zum Formatieren.",
       "badMount": "Ein Einhängepunkt für Daten muss ein vollständiger Pfad wie /mnt/data sein, außerhalb der Systemordner.",
-      "unknownFs": "Eine unverändert übernommene Datenpartition hat ein Dateisystem, das nicht eingehängt werden kann: markieren Sie sie zum Formatieren.",
-      "noRoomForSwap": "Mit diesem Swap passt es nicht auf das Laufwerk: wählen Sie „Kein Swap“.",
+      "unknownFs": "Eine unverändert übernommene Datenpartition hat ein Dateisystem, das nicht eingehängt werden kann: markiere sie zum Formatieren.",
+      "noRoomForSwap": "Mit diesem Swap passt es nicht auf das Laufwerk: wähle „Kein Swap“.",
       "mbrFour": "MBR erlaubt höchstens 4 primäre Partitionen."
     },
     "wipesAll": "Alles auf {disk} wird gelöscht.",
     "deletes": "Diese Partitionen werden gelöscht: {list}.",
-    "backupNote": "Das Verkleinern ist sicher, aber sichern Sie vorher Ihre Daten, falls der Strom ausfällt.",
+    "backupNote": "Das Verkleinern ist sicher, aber sichere vorher deine Daten, falls der Strom ausfällt.",
     "partitions": "Partitionen",
     "newTableActive": "Neue Tabelle (GPT): alles wird gelöscht",
     "reset": "Änderungen verwerfen",
@@ -243,14 +243,14 @@
     "atEnd": "Am Ende",
     "deleteAll": "Alle löschen",
     "required": "Benötigt:",
-    "manualHint": "Erstellen Sie die Partitionen im freien Platz.",
+    "manualHint": "Erstelle die Partitionen im freien Platz.",
     "resize": "Größe ändern",
     "resized": "Verkleinert von {from}; die Daten bleiben erhalten.",
     "resizeLimits": "Von {min} bis {max}",
     "noShrinkRoom": "Diese Partition kann nicht verkleinert werden: Sie ist fast voll."
   },
   "user": {
-    "account": "Ihr Konto",
+    "account": "Dein Konto",
     "fullName": "Vollständiger Name",
     "login": "Benutzername",
     "loginHint": "Zum Anmelden. Kleinbuchstaben, Ziffern, - und _",
@@ -268,11 +268,11 @@
       "3": "Stark"
     },
     "problems": {
-      "loginEmpty": "Geben Sie einen Benutzernamen ein",
+      "loginEmpty": "Gib einen Benutzernamen ein",
       "loginChars": "Nur Kleinbuchstaben, Ziffern, - und _, beginnend mit einem Buchstaben",
       "loginLong": "Höchstens 32 Zeichen",
       "loginReserved": "Dieser Name wird schon vom System verwendet",
-      "hostnameEmpty": "Geben Sie einen Namen für den Computer ein",
+      "hostnameEmpty": "Gib einen Namen für den Computer ein",
       "hostnameChars": "Nur Buchstaben, Ziffern und -, nicht am Anfang oder Ende",
       "hostnameLong": "Höchstens 63 Zeichen",
       "mismatch": "Die Passwörter stimmen nicht überein"
@@ -286,7 +286,7 @@
     "yes": "Ja",
     "no": "Nein",
     "root": "Administrator (root)",
-    "rootSame": "Dasselbe Passwort wie Ihr Konto",
+    "rootSame": "Dasselbe Passwort wie dein Konto",
     "rootOwn": "Eigenes Passwort",
     "swapPlain": "8 GiB Swap",
     "swapHibernate": "Swap mit Ruhezustand",
@@ -326,7 +326,7 @@
     "welcome": {
       "label": "Willkommen",
       "title": "Willkommen",
-      "subtitle": "Wählen Sie Ihre Sprache und prüfen Sie, ob der Computer bereit ist"
+      "subtitle": "Wähle deine Sprache und prüfe, ob der Computer bereit ist"
     },
     "location": {
       "label": "Standort",
@@ -351,28 +351,28 @@
     "user": {
       "label": "Benutzer",
       "title": "Benutzer",
-      "subtitle": "Ihr Konto und der Name des Computers"
+      "subtitle": "Dein Konto und der Name des Computers"
     },
     "summary": {
       "label": "Zusammenfassung",
       "title": "Zusammenfassung",
-      "subtitle": "Prüfen Sie alles, bevor die Installation beginnt"
+      "subtitle": "Prüfe alles, bevor die Installation beginnt"
     },
     "install": {
       "label": "Installation",
       "title": "Soplos Linux wird installiert",
-      "subtitle": "Das dauert einige Minuten. Lassen Sie den Computer mit dem Internet verbunden"
+      "subtitle": "Das dauert einige Minuten. Lass den Computer mit dem Internet verbunden"
     },
     "finished": {
       "label": "Fertig",
       "title": "Installation abgeschlossen",
-      "subtitle": "Soplos Linux ist auf Ihrem Computer installiert"
+      "subtitle": "Soplos Linux ist auf deinem Computer installiert"
     }
   },
   "finished": {
-    "done": "{name} ist auf Ihrem Computer installiert.",
-    "restart": "Starten Sie neu, um es zu verwenden. Sie können auch in der Live-Sitzung bleiben und später neu starten.",
-    "media": "Wenn der Computer ausgeht, entfernen Sie den Installations-USB-Stick oder die DVD.",
-    "welcome": "Bei der ersten Anmeldung öffnet sich Soplos Welcome, mit Treibern, Aktualisierungen und allem, um den Computer nach Ihrem Geschmack einzurichten."
+    "done": "{name} ist auf deinem Computer installiert.",
+    "restart": "Starte neu, um es zu verwenden. Du kannst auch in der Live-Sitzung bleiben und später neu starten.",
+    "media": "Wenn der Computer ausgeht, entferne den Installations-USB-Stick oder die DVD.",
+    "welcome": "Bei der ersten Anmeldung öffnet sich Soplos Welcome, mit Treibern, Aktualisierungen und allem, um den Computer nach deinem Geschmack einzurichten."
   }
 }

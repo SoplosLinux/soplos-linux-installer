@@ -12,7 +12,7 @@
     "welcome": {
       "cat": "Benvenuto",
       "tag": "Il tuo computer, <b>pronto all’uso</b>.",
-      "desc": "Un unico posto per aggiornare il sistema, installare driver e kernel, rafforzare la sicurezza e ottimizzarlo per i giochi.",
+      "desc": "Un unico posto per aggiornare il sistema, installare driver e kernel, rafforzare la sicurezza e ottimizzarlo per il gioco.",
       "chips": [
         "Aggiornare",
         "Driver",
@@ -23,17 +23,17 @@
     "store": {
       "cat": "Software",
       "tag": "Tutto il software, <b>in un solo posto</b>.",
-      "desc": "Trova, installa, aggiorna e rimuovi applicazioni da APT, Flatpak, Snap e AppImage, e applica gli aggiornamenti del firmware con fwupd.",
+      "desc": "Trova, installa, aggiorna e rimuovi applicazioni da APT, Flatpak, Snap e AppImage, installa i driver della tua scheda grafica e applica gli aggiornamenti del firmware con fwupd.",
       "chips": [
         "APT · Flatpak · Snap",
-        "AppStream e Flathub",
+        "Driver",
         "Firmware con fwupd"
       ]
     },
     "theme-manager": {
       "cat": "Desktop · Tyron",
       "tag": "Temi completi <b>per Tyron</b>.",
-      "desc": "Il gestore dei temi di Xfce: applica, crea, esporta e importa temi, sfoglia gli sfondi e configura il pannello.",
+      "desc": "Il gestore dei temi di Xfce: applica, crea, esporta e importa temi del desktop, sfoglia gli sfondi e configura il pannello.",
       "chips": [
         "Galleria di temi",
         "Sfondi",
@@ -43,11 +43,11 @@
     "look-manager": {
       "cat": "Desktop · Tyson",
       "tag": "L’aspetto di Plasma, <b>a modo tuo</b>.",
-      "desc": "Temi e disposizione del desktop per Tyson: quello che Theme Manager e Layout Switcher fanno su Xfce e GNOME, ora su Plasma.",
+      "desc": "Il gestore di temi e disposizione di Tyson: temi globali, colori, icone, pannello, desktop virtuali ed effetti di Plasma.",
       "chips": [
         "Temi",
-        "Disposizione",
-        "Plasma"
+        "Pannello",
+        "Effetti"
       ]
     },
     "layout-switcher": {
@@ -64,17 +64,17 @@
     "gaming-panel": {
       "cat": "Gaming",
       "tag": "Prestazioni, <b>all’istante</b>.",
-      "desc": "Un pannello sovrapposto che si apre con Ctrl+Maiusc+G e controlla GameMode dal vivo mentre giochi.",
+      "desc": "Un pannello in sovrimpressione in gioco con libreria unificata, monitor hardware in tempo reale, configurazione di MangoHud, profili GameMode e pianificatori sched_ext.",
       "chips": [
-        "Ctrl+Maiusc+G",
-        "GameMode dal vivo",
-        "Boro · Tyson · Tyron"
+        "Sovrimpressione · Libreria",
+        "MangoHud e monitor",
+        "Pianificatori sched_ext"
       ]
     },
     "appimage-manager": {
       "cat": "Software",
       "tag": "Le tue AppImage, <b>integrate nel desktop</b>.",
-      "desc": "Le sposta in ~/AppImages, estrae l’icona, crea la voce di menu e controlla gli aggiornamenti su GitHub, GitLab o Codeberg.",
+      "desc": "Le sposta in ~/AppImages, ne estrae l’icona, crea la voce di menu e controlla gli aggiornamenti su GitHub, GitLab o Codeberg.",
       "chips": [
         "Voce di menu",
         "Icona e metadati",
@@ -83,8 +83,8 @@
     },
     "webapp-manager": {
       "cat": "Desktop",
-      "tag": "Qualsiasi sito, <b>come applicazione</b>.",
-      "desc": "Trasforma un sito in un’app: finestra propria, icona propria nella barra e profilo del browser isolato.",
+      "tag": "Qualsiasi sito, <b>come un’app</b>.",
+      "desc": "Trasforma un sito in un’app a sé: finestra propria, icona propria nella barra e profilo del browser isolato.",
       "chips": [
         "Finestra propria",
         "Profilo isolato",
@@ -93,17 +93,17 @@
     },
     "kernel-installer": {
       "cat": "Sistema",
-      "tag": "Scarica, applica le patch <b>e installa il kernel</b>.",
-      "desc": "Un assistente grafico che porta il kernel Linux dal codice sorgente fino al tuo avvio.",
+      "tag": "Compila, installa <b>e firma il tuo kernel</b>.",
+      "desc": "Compila il tuo kernel con un assistente o installa quelli già pronti di Soplos, Debian, XanMod e Liquorix, e configura Secure Boot passo dopo passo.",
       "chips": [
-        "Scaricare",
-        "Applicare patch",
-        "Compilare e installare"
+        "Compilare",
+        "Kernel pronti",
+        "Secure Boot"
       ]
     },
     "grub-editor": {
       "cat": "Avvio",
-      "tag": "Il boot loader, <b>senza toccare un file</b>.",
+      "tag": "Il bootloader, <b>senza toccare un file</b>.",
       "desc": "Scegli la voce predefinita e il tempo di attesa, modifica i parametri del kernel e cambia l’aspetto del menu.",
       "chips": [
         "Parametri del kernel",
@@ -111,10 +111,30 @@
         "Colori e caratteri"
       ]
     },
+    "systemd-boot-editor": {
+      "cat": "Avvio",
+      "tag": "systemd-boot, <b>semplice e firmato</b>.",
+      "desc": "Scegli la voce predefinita, il tempo di attesa e la dimensione del testo del menu, modifica i parametri del kernel e aggiungi voci tue. Cambiano solo file di testo, quindi i kernel firmati restano come sono.",
+      "chips": [
+        "Parametri del kernel",
+        "Voci personali",
+        "Compatibile con Secure Boot"
+      ]
+    },
+    "limine-editor": {
+      "cat": "Avvio",
+      "tag": "Limine, <b>configurato in pochi clic</b>.",
+      "desc": "Scegli la voce predefinita e il tempo di attesa, modifica i parametri del kernel, aggiungi voci tue e cambia lo sfondo e i colori del menu. Con Secure Boot, la firma viene verificata dopo ogni modifica.",
+      "chips": [
+        "Parametri del kernel",
+        "Sfondo e colori",
+        "Secure Boot"
+      ]
+    },
     "plymouth-manager": {
       "cat": "Avvio",
-      "tag": "La schermata di avvio, <b>come piace a te</b>.",
-      "desc": "Galleria di temi con anteprima reale, installazione da file e rimozione di quelli che non vuoi più.",
+      "tag": "La schermata di avvio, <b>come vuoi tu</b>.",
+      "desc": "Una galleria di temi con anteprima reale, installazione da file e rimozione di quelli che non vuoi più.",
       "chips": [
         "Anteprima reale",
         "Installa da file",
@@ -124,7 +144,7 @@
     "repo-selector": {
       "cat": "Sistema",
       "tag": "Repository APT <b>sotto controllo</b>.",
-      "desc": "Attiva o disattiva i repository, converti i .list in DEB822, trova il mirror più veloce con un test reale e gestisci le chiavi GPG.",
+      "desc": "Attiva o disattiva i repository, converte i .list in DEB822, trova il mirror più veloce con una prova reale e gestisce le chiavi GPG.",
       "chips": [
         "DEB822",
         "Test di velocità",
@@ -134,20 +154,20 @@
     "system-service": {
       "cat": "Sistema",
       "tag": "Servizi systemd, <b>senza riga di comando</b>.",
-      "desc": "Avvia, ferma e abilita servizi e timer, leggi i registri e scopri cosa rallenta l’avvio. Ogni modifica si può annullare.",
+      "desc": "Avvia, ferma e abilita servizi e timer, leggi i log e scopri cosa rallenta l’avvio. Ogni modifica si può annullare.",
       "chips": [
         "Servizi e timer",
-        "Registri",
-        "Annullare"
+        "Log",
+        "Annulla le modifiche"
       ]
     },
     "sys-cleaner": {
       "cat": "Manutenzione",
       "tag": "Recupera spazio, <b>solo ciò che confermi</b>.",
-      "desc": "Cerca cache, registri, file temporanei, residui di Flatpak e Snap e kernel vecchi, e ti spiega ogni cosa prima di eliminarla.",
+      "desc": "Trova cache, log, file temporanei, residui di Flatpak e Snap e vecchi kernel, e spiega cos’è ognuno prima di eliminarlo.",
       "chips": [
-        "Cache e registri",
-        "Kernel vecchi",
+        "Cache e log",
+        "Vecchi kernel",
         "Decidi tu"
       ]
     }

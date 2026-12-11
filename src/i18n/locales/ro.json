@@ -64,7 +64,7 @@
       "internetFail": "Neconectat. Este necesară pentru a descărca driverele și Soplos Welcome",
       "power": "Alimentare",
       "powerAc": "Conectat la priză",
-      "powerBattery": "Funcționează pe baterie. Conectați încărcătorul: dacă se descarcă în timpul instalării, sistemul nu va porni"
+      "powerBattery": "Funcționează pe baterie. Conectează încărcătorul: dacă se descarcă în timpul instalării, sistemul nu va porni"
     }
   },
   "location": {
@@ -79,7 +79,7 @@
     "layout": "Aranjament",
     "variant": "Variantă",
     "variantDefault": "Implicită",
-    "test": "Scrieți aici pentru a testa tastatura",
+    "test": "Scrie aici pentru a testa tastatura",
     "regions": {
       "Africa": "Africa",
       "America": "America",
@@ -96,17 +96,17 @@
   },
   "bootloader": {
     "firmwareUefi": "Acest computer pornește în modul UEFI",
-    "firmwareUefiDetail": "Puteți alege oricare dintre cele trei programe de pornire.",
+    "firmwareUefiDetail": "Poți alege oricare dintre cele trei programe de pornire.",
     "firmwareBios": "Acest computer pornește în modul BIOS (legacy)",
     "firmwareBiosDetail": "Cu BIOS funcționează doar GRUB și Limine.",
     "grub": "Cel obișnuit în Debian și Soplos. Afișează un meniu cu toate sistemele de pe computer.",
-    "systemdBoot": "Minimal și foarte rapid. Pornește nucleele direct de pe partiția EFI, cu un meniu simplu.",
+    "systemdBoot": "Minimal și foarte rapid. Pornește kernelurile direct de pe partiția EFI, cu un meniu simplu.",
     "limine": "Modern, rapid și cu tema Soplos. Compilat și întreținut chiar de Soplos.",
     "recommended": "Recomandat",
     "uefiAndBios": "UEFI și BIOS",
     "onlyUefi": "Doar UEFI",
     "secureBootMok": "Secure Boot cu MOK",
-    "secureBootNote": "Toate trei permit Secure Boot. GRUB și systemd-boot pornesc cu semnătura Debian, de exemplu cu un nucleu Debian. Limine se semnează cu propria cheie (MOK) din Soplos Kernel Installer."
+    "secureBootNote": "Toate trei permit Secure Boot. GRUB și systemd-boot pornesc cu semnătura Debian, de exemplu cu un kernel Debian. Limine se semnează cu propria cheie (MOK) din Soplos Kernel Installer."
   },
   "kernel": {
     "mode": "Tipul instalării",
@@ -151,14 +151,14 @@
       "alongsideDetail": "Micșorează o partiție și instalează Soplos în spațiul eliberat.",
       "alongsideUnavailable": "Nicio partiție nu poate fi micșorată.",
       "manual": "Manual",
-      "manualDetail": "Decideți partițiile, utilizările și sistemele lor de fișiere.",
-      "manualUnavailable": "Alegeți mai întâi un disc."
+      "manualDetail": "Decizi partițiile, utilizările și sistemele lor de fișiere.",
+      "manualUnavailable": "Alege mai întâi un disc."
     },
     "shrinkWhich": "Partiția de micșorat",
     "measuring": "Se măsoară spațiul folosit…",
     "shrinkErrors": {
-      "hibernated": "Windows este în hibernare sau are pornirea rapidă activată. Porniți Windows, dezactivați pornirea rapidă și opriți-l complet înainte de a continua.",
-      "unreadable": "Spațiul folosit al acestei partiții nu a putut fi măsurat. Poate fi deteriorată: verificați-o din sistemul ei.",
+      "hibernated": "Windows este în hibernare sau are pornirea rapidă activată. Pornește Windows, dezactivează pornirea rapidă și oprește-l complet înainte de a continua.",
+      "unreadable": "Spațiul folosit al acestei partiții nu a putut fi măsurat. Poate fi deteriorată: verific-o din sistemul ei.",
       "unsupported": "Acest sistem de fișiere nu poate fi micșorat.",
       "nosudo": "Partiția nu a putut fi citită: sunt necesare drepturi de administrator.",
       "full": "Nu există suficient spațiu liber în această partiție pentru a instala Soplos."
@@ -174,12 +174,12 @@
     "encrypt": "Criptează sistemul",
     "encryptNote": "Se va cere o parolă la fiecare pornire",
     "passphrase": "Parola de criptare",
-    "passphraseConfirm": "Repetați parola",
+    "passphraseConfirm": "Repetă parola",
     "roles": {
       "esp": "Partiție EFI",
       "biosgrub": "Pornire BIOS",
       "boot": "/boot",
-      "kernels": "Nuclee (FAT)",
+      "kernels": "Kerneluri (FAT)",
       "root": "Sistem (/)",
       "home": "Date personale (/home)",
       "swap": "Swap",
@@ -200,15 +200,15 @@
       "espSmall": "Cu acest program de pornire partiția EFI trebuie să fie cel puțin cât /boot.",
       "noBiosGrub": "BIOS cu tabel GPT are nevoie de o partiție de pornire BIOS (1 MiB).",
       "noLimineFat": "Limine pe BIOS are nevoie de o partiție FAT32 pentru /boot/limine.",
-      "needsFormat": "/, /boot, /home, /opt, /srv, /usr și /var au nevoie de ext4, btrfs, xfs, F2FS sau JFS: marcați-le pentru formatare.",
+      "needsFormat": "/, /boot, /home, /opt, /srv, /usr și /var au nevoie de ext4, btrfs, xfs, F2FS sau JFS: marchează-le pentru formatare.",
       "badMount": "Un punct de montare pentru date trebuie să fie o cale completă, ca /mnt/data, în afara folderelor sistemului.",
-      "unknownFs": "O partiție de date păstrată așa cum este are un sistem de fișiere care nu poate fi montat: marcați-o pentru formatare.",
-      "noRoomForSwap": "Cu acest swap nu încape pe disc: alegeți „Fără swap”.",
+      "unknownFs": "O partiție de date păstrată așa cum este are un sistem de fișiere care nu poate fi montat: marchează-o pentru formatare.",
+      "noRoomForSwap": "Cu acest swap nu încape pe disc: alege „Fără swap”.",
       "mbrFour": "MBR permite cel mult 4 partiții primare."
     },
     "wipesAll": "Tot ce se află pe {disk} va fi șters.",
     "deletes": "Aceste partiții vor fi șterse: {list}.",
-    "backupNote": "Micșorarea unei partiții este sigură, dar faceți mai întâi o copie a datelor în caz că se întrerupe curentul.",
+    "backupNote": "Micșorarea unei partiții este sigură, dar fă mai întâi o copie a datelor în caz că se întrerupe curentul.",
     "partitions": "Partiții",
     "newTableActive": "Tabel nou (GPT): totul va fi șters",
     "reset": "Anulează modificările",
@@ -243,21 +243,21 @@
     "atEnd": "La sfârșit",
     "deleteAll": "Șterge toate",
     "required": "Necesare:",
-    "manualHint": "Creați partițiile în spațiul liber.",
+    "manualHint": "Creează partițiile în spațiul liber.",
     "resize": "Redimensionează",
     "resized": "Micșorată de la {from}; datele se păstrează.",
     "resizeLimits": "De la {min} la {max}",
     "noShrinkRoom": "Această partiție nu poate fi micșorată: este aproape plină."
   },
   "user": {
-    "account": "Contul dvs.",
+    "account": "Contul tău",
     "fullName": "Nume complet",
     "login": "Nume de utilizator",
     "loginHint": "Pentru autentificare. Litere mici, cifre, - și _",
     "hostname": "Numele computerului",
     "hostnameHint": "Așa va apărea computerul în rețea",
     "password": "Parolă",
-    "repeat": "Repetați parola",
+    "repeat": "Repetă parola",
     "sameRoot": "Folosește aceeași parolă pentru administrator (root)",
     "rootPassword": "Parola root",
     "show": "Arată",
@@ -268,11 +268,11 @@
       "3": "Puternică"
     },
     "problems": {
-      "loginEmpty": "Scrieți un nume de utilizator",
+      "loginEmpty": "Scrie un nume de utilizator",
       "loginChars": "Doar litere mici, cifre, - și _, începând cu o literă",
       "loginLong": "Cel mult 32 de caractere",
       "loginReserved": "Acest nume este deja folosit de sistem",
-      "hostnameEmpty": "Scrieți un nume pentru computer",
+      "hostnameEmpty": "Scrie un nume pentru computer",
       "hostnameChars": "Doar litere, cifre și -, fără - la început sau la sfârșit",
       "hostnameLong": "Cel mult 63 de caractere",
       "mismatch": "Parolele nu se potrivesc"
@@ -286,7 +286,7 @@
     "yes": "Da",
     "no": "Nu",
     "root": "Administrator (root)",
-    "rootSame": "Aceeași parolă ca a contului dvs.",
+    "rootSame": "Aceeași parolă ca a contului tău",
     "rootOwn": "Parolă proprie",
     "swapPlain": "Swap de 8 GiB",
     "swapHibernate": "Swap cu hibernare",
@@ -314,7 +314,7 @@
       "bootloader": "Program de pornire",
       "finish": "Ultimele ajustări",
       "drivers": "Drivere",
-      "kernel": "Nucleu",
+      "kernel": "Kernel",
       "update": "Actualizări"
     },
     "showDetails": "Arată detaliile",
@@ -370,9 +370,9 @@
     }
   },
   "finished": {
-    "done": "{name} este instalat pe computerul dvs.",
-    "restart": "Reporniți pentru a începe să-l folosiți. Puteți rămâne și în sesiunea live și reporni când doriți.",
-    "media": "Când computerul se oprește, scoateți stick-ul USB sau DVD-ul de instalare.",
-    "welcome": "La prima autentificare se deschide Soplos Welcome, cu driverele, actualizările și tot ce trebuie pentru a configura computerul după gustul dvs."
+    "done": "{name} este instalat pe computerul tău.",
+    "restart": "Repornește pentru a începe să-l folosești. Poți rămâne și în sesiunea live și reporni când vrei.",
+    "media": "Când computerul se oprește, scoate stick-ul USB sau DVD-ul de instalare.",
+    "welcome": "La prima autentificare se deschide Soplos Welcome, cu driverele, actualizările și tot ce trebuie pentru a configura computerul după gustul tău."
   }
 }

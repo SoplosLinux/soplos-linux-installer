@@ -23,10 +23,10 @@
     "store": {
       "cat": "Software",
       "tag": "Todo el software, <b>en un solo lugar</b>.",
-      "desc": "Encuentra, instala, actualiza y elimina aplicaciones de APT, Flatpak, Snap y AppImage, y aplica actualizaciones de firmware con fwupd.",
+      "desc": "Encuentra, instala, actualiza y elimina aplicaciones de APT, Flatpak, Snap y AppImage, instala los controladores de tu tarjeta gráfica y aplica actualizaciones de firmware con fwupd.",
       "chips": [
         "APT · Flatpak · Snap",
-        "AppStream y Flathub",
+        "Controladores",
         "Firmware con fwupd"
       ]
     },
@@ -43,11 +43,11 @@
     "look-manager": {
       "cat": "Escritorio · Tyson",
       "tag": "El aspecto de Plasma, <b>a tu manera</b>.",
-      "desc": "Temas y disposición del escritorio para Tyson: lo que Theme Manager y Layout Switcher hacen en Xfce y GNOME, ahora en Plasma.",
+      "desc": "El gestor de temas y disposición de Tyson: temas globales, colores, iconos, panel, escritorios virtuales y efectos de Plasma.",
       "chips": [
         "Temas",
-        "Disposición",
-        "Plasma"
+        "Panel",
+        "Efectos"
       ]
     },
     "layout-switcher": {
@@ -64,11 +64,11 @@
     "gaming-panel": {
       "cat": "Gaming",
       "tag": "Rendimiento, <b>al instante</b>.",
-      "desc": "Un panel superpuesto que se abre con Ctrl+Shift+G y controla GameMode en vivo mientras juegas.",
+      "desc": "Un panel superpuesto en el juego con biblioteca unificada, monitor de hardware en vivo, configuración de MangoHud, perfiles de GameMode y planificadores sched_ext.",
       "chips": [
-        "Ctrl+Shift+G",
-        "GameMode en vivo",
-        "Boro · Tyson · Tyron"
+        "Superposición · Biblioteca",
+        "MangoHud y monitor",
+        "Planificadores sched_ext"
       ]
     },
     "appimage-manager": {
@@ -93,12 +93,12 @@
     },
     "kernel-installer": {
       "cat": "Sistema",
-      "tag": "Descarga, parchea <b>e instala el kernel</b>.",
-      "desc": "Un asistente gráfico para llevar el kernel de Linux desde el código fuente hasta tu arranque.",
+      "tag": "Compila, instala <b>y firma tu kernel</b>.",
+      "desc": "Compila tu propio kernel con un asistente o instala los ya hechos de Soplos, Debian, XanMod y Liquorix, y configura Secure Boot paso a paso.",
       "chips": [
-        "Descargar",
-        "Parchear",
-        "Compilar e instalar"
+        "Compilar",
+        "Kernels listos",
+        "Secure Boot"
       ]
     },
     "grub-editor": {
@@ -109,6 +109,26 @@
         "Parámetros del kernel",
         "Temas y fondos",
         "Colores y fuentes"
+      ]
+    },
+    "systemd-boot-editor": {
+      "cat": "Arranque",
+      "tag": "systemd-boot, <b>sencillo y firmado</b>.",
+      "desc": "Elige la entrada por defecto, el tiempo de espera y el tamaño del texto del menú, edita los parámetros del kernel y añade tus propias entradas. Solo cambia archivos de texto, así que los kernels firmados quedan como están.",
+      "chips": [
+        "Parámetros del kernel",
+        "Entradas propias",
+        "Compatible con Secure Boot"
+      ]
+    },
+    "limine-editor": {
+      "cat": "Arranque",
+      "tag": "Limine, <b>configurado en unos clics</b>.",
+      "desc": "Elige la entrada por defecto y el tiempo de espera, edita los parámetros del kernel, añade tus propias entradas y cambia el fondo y los colores del menú. Con Secure Boot, la firma se comprueba tras cada cambio.",
+      "chips": [
+        "Parámetros del kernel",
+        "Fondo y colores",
+        "Secure Boot"
       ]
     },
     "plymouth-manager": {

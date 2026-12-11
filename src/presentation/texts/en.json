@@ -12,7 +12,7 @@
     "welcome": {
       "cat": "Welcome",
       "tag": "Your computer, <b>ready to go</b>.",
-      "desc": "One place to update the system, install drivers and kernels, harden security and tune it for gaming.",
+      "desc": "One place to update the system, install drivers and kernels, strengthen security and tune it for gaming.",
       "chips": [
         "Update",
         "Drivers",
@@ -22,18 +22,18 @@
     },
     "store": {
       "cat": "Software",
-      "tag": "All the software, <b>in one place</b>.",
-      "desc": "Find, install, update and remove apps from APT, Flatpak, Snap and AppImage, and apply firmware updates with fwupd.",
+      "tag": "All your software, <b>in one place</b>.",
+      "desc": "Find, install, update and remove applications from APT, Flatpak, Snap and AppImage, install the drivers of your graphics card and apply firmware updates with fwupd.",
       "chips": [
         "APT · Flatpak · Snap",
-        "AppStream and Flathub",
+        "Drivers",
         "Firmware with fwupd"
       ]
     },
     "theme-manager": {
       "cat": "Desktop · Tyron",
       "tag": "Complete themes <b>for Tyron</b>.",
-      "desc": "The Xfce theme manager: apply, create, export and import desktop themes, browse wallpapers and set up the panel.",
+      "desc": "The theme manager of Xfce: apply, create, export and import desktop themes, browse wallpapers and set up the panel.",
       "chips": [
         "Theme gallery",
         "Wallpapers",
@@ -43,11 +43,11 @@
     "look-manager": {
       "cat": "Desktop · Tyson",
       "tag": "The look of Plasma, <b>your way</b>.",
-      "desc": "Themes and desktop layout for Tyson: what Theme Manager and Layout Switcher do on Xfce and GNOME, now on Plasma.",
+      "desc": "The theme and layout manager of Tyson: global themes, colors, icons, panel, virtual desktops and effects of Plasma.",
       "chips": [
         "Themes",
-        "Layout",
-        "Plasma"
+        "Panel",
+        "Effects"
       ]
     },
     "layout-switcher": {
@@ -63,18 +63,18 @@
     },
     "gaming-panel": {
       "cat": "Gaming",
-      "tag": "Performance, <b>instantly</b>.",
-      "desc": "An overlay panel that opens with Ctrl+Shift+G and controls GameMode live while you play.",
+      "tag": "Performance, <b>right away</b>.",
+      "desc": "An in-game overlay with unified game library, live hardware monitor, MangoHud configuration, GameMode profiles and sched_ext kernel schedulers.",
       "chips": [
-        "Ctrl+Shift+G",
-        "Live GameMode",
-        "Boro · Tyson · Tyron"
+        "Overlay · Library",
+        "MangoHud & monitor",
+        "sched_ext schedulers"
       ]
     },
     "appimage-manager": {
       "cat": "Software",
       "tag": "Your AppImages, <b>part of the desktop</b>.",
-      "desc": "It moves them to ~/AppImages, extracts their icon, creates the menu entry and checks for updates on GitHub, GitLab or Codeberg.",
+      "desc": "Moves them to ~/AppImages, extracts their icon, creates the menu entry and checks for updates on GitHub, GitLab or Codeberg.",
       "chips": [
         "Menu entry",
         "Icon and metadata",
@@ -84,7 +84,7 @@
     "webapp-manager": {
       "cat": "Desktop",
       "tag": "Any website, <b>as an app</b>.",
-      "desc": "Turns a site into its own app: its own window, its own icon in the panel and an isolated browser profile.",
+      "desc": "It turns a site into its own app: its own window, its own icon on the panel and an isolated browser profile.",
       "chips": [
         "Own window",
         "Isolated profile",
@@ -93,17 +93,17 @@
     },
     "kernel-installer": {
       "cat": "System",
-      "tag": "Download, patch <b>and install the kernel</b>.",
-      "desc": "A graphical assistant that takes the Linux kernel from source code to your boot.",
+      "tag": "Build, install <b>and sign your kernel</b>.",
+      "desc": "Build your own kernel with an assistant or install ready-made ones from Soplos, Debian, XanMod and Liquorix, and set up Secure Boot step by step.",
       "chips": [
-        "Download",
-        "Patch",
-        "Build and install"
+        "Build",
+        "Ready-made kernels",
+        "Secure Boot"
       ]
     },
     "grub-editor": {
       "cat": "Boot",
-      "tag": "The boot loader, <b>without touching a file</b>.",
+      "tag": "The boot loader, <b>without editing a file</b>.",
       "desc": "Choose the default entry and the timeout, edit the kernel parameters and change the look of the menu.",
       "chips": [
         "Kernel parameters",
@@ -111,10 +111,30 @@
         "Colors and fonts"
       ]
     },
+    "systemd-boot-editor": {
+      "cat": "Boot",
+      "tag": "systemd-boot, <b>simple and signed</b>.",
+      "desc": "Choose the default entry, the timeout and the size of the menu text, edit the kernel parameters and add your own entries. Only text files change, so signed kernels stay as they are.",
+      "chips": [
+        "Kernel parameters",
+        "Own entries",
+        "Secure Boot safe"
+      ]
+    },
+    "limine-editor": {
+      "cat": "Boot",
+      "tag": "Limine, <b>set up in a few clicks</b>.",
+      "desc": "Choose the default entry and the timeout, edit the kernel parameters, add your own entries and change the background and colors of the menu. With Secure Boot, the signature is checked after every change.",
+      "chips": [
+        "Kernel parameters",
+        "Background and colors",
+        "Secure Boot"
+      ]
+    },
     "plymouth-manager": {
       "cat": "Boot",
-      "tag": "The boot screen, <b>as you like it</b>.",
-      "desc": "A theme gallery with a real preview, installation from a file and removal of the ones you no longer want.",
+      "tag": "The boot screen, <b>your way</b>.",
+      "desc": "A gallery of themes with a real preview, installation from a file and removal of the ones you no longer want.",
       "chips": [
         "Real preview",
         "Install from a file",
@@ -124,7 +144,7 @@
     "repo-selector": {
       "cat": "System",
       "tag": "APT repositories <b>under control</b>.",
-      "desc": "Turn repositories on or off, move .list files to DEB822, find the fastest mirror with a real test and manage the GPG keys.",
+      "desc": "Turn repositories on and off, move .list files to DEB822, find the fastest mirror with a real test and manage the GPG keys.",
       "chips": [
         "DEB822",
         "Speed test",
@@ -133,8 +153,8 @@
     },
     "system-service": {
       "cat": "System",
-      "tag": "systemd services, <b>no command line</b>.",
-      "desc": "Start, stop and enable services and timers, read the logs and find out what slows the boot down. Every change can be undone.",
+      "tag": "systemd services, <b>without a command line</b>.",
+      "desc": "Start, stop and enable services and timers, read the logs and find out what slows down the boot. Every change can be undone.",
       "chips": [
         "Services and timers",
         "Logs",
@@ -143,8 +163,8 @@
     },
     "sys-cleaner": {
       "cat": "Maintenance",
-      "tag": "Get space back, <b>only what you confirm</b>.",
-      "desc": "It looks for caches, logs, temporary files, Flatpak and Snap leftovers and old kernels, and explains each one before deleting.",
+      "tag": "Free up space, <b>only what you confirm</b>.",
+      "desc": "It finds caches, logs, temporary files, Flatpak and Snap leftovers and old kernels, and explains what each one is before deleting.",
       "chips": [
         "Caches and logs",
         "Old kernels",

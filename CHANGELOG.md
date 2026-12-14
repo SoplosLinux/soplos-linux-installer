@@ -5,6 +5,12 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/).
 
+## [3.0.1] - 2026-12-15
+
+### Fixed
+
+- After installing and restarting, the Wi-Fi had to be entered again. The network connections of the live session (Wi-Fi with its password, wired profiles) are now copied to the installed system, as Calamares does, keeping the root-only mode NetworkManager requires. If the copy fails, the installation goes on and the failure is written to the log.
+
 ## [3.0.0-9] - 2026-12-11
 
 ### Fixed

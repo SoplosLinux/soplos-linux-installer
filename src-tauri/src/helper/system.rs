@@ -223,6 +223,19 @@ pub fn configure(ctx: &mut Ctx, plan: &Plan) -> Result<(), String> {
         &t("/etc/hosts"),
         &format!("127.0.0.1\tlocalhost\n127.0.1.1\t{host}\n\n::1\tlocalhost ip6-localhost ip6-loopback\nff02::1\tip6-allnodes\nff02::2\tip6-allrouters\n"),
     )?;
+
+    // Network: the connections of the live session (Wi-Fi with its password,
+    // wired profiles) go to the installed system, as Calamares does, so the
+    // user does not have to enter them again after the first restart. cp -a
+    // keeps the root-only mode NetworkManager demands of these files.
+    let connections = "/etc/NetworkManager/system-connections";
+    if ctx.dry_run || Path::new(connections).is_dir() {
+        let dest = t(connections);
+        ctx.run("mkdir", &["-p", &dest], None)?;
+        if let Err(e) = ctx.run("cp", &["-a", &format!("{connections}/."), &dest], None) {
+            ctx.log(&format!("WARNING: network connections were not copied: {e}"));
+        }
+    }
     Ok(())
 }
 

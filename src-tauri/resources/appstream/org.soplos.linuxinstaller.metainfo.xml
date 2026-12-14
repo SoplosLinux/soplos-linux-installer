@@ -276,6 +276,28 @@
   </screenshots>
 
   <releases>
+    <release version="3.0.1" date="2026-12-15">
+      <description>
+        <p>The Wi-Fi you used during the installation is kept in the installed system.</p>
+        <p xml:lang="es">La wifi que usaste durante la instalación se conserva en el sistema instalado.</p>
+        <p xml:lang="fr">Le Wi-Fi que tu as utilisé pendant l’installation est conservé dans le système installé.</p>
+        <p xml:lang="pt">A rede Wi-Fi que usaste durante a instalação fica guardada no sistema instalado.</p>
+        <p xml:lang="de">Das WLAN, das du während der Installation benutzt hast, bleibt im installierten System erhalten.</p>
+        <p xml:lang="it">Il Wi-Fi che hai usato durante l’installazione viene mantenuto nel sistema installato.</p>
+        <p xml:lang="ru">Сеть Wi-Fi, которой ты пользовался во время установки, сохраняется в установленной системе.</p>
+        <p xml:lang="ro">Rețeaua Wi-Fi pe care ai folosit-o în timpul instalării este păstrată în sistemul instalat.</p>
+        <ul>
+          <li>Fixed: the network connections of the live session, Wi-Fi passwords included, are copied to the installed system, so you do not have to enter them again after the first restart.</li>
+          <li xml:lang="es">Corregido: las conexiones de red de la sesión live, contraseñas de wifi incluidas, se copian al sistema instalado, así que no tienes que escribirlas de nuevo tras el primer reinicio.</li>
+          <li xml:lang="fr">Corrigé : les connexions réseau de la session live, mots de passe Wi-Fi compris, sont copiées dans le système installé, donc tu n’as pas à les saisir de nouveau après le premier redémarrage.</li>
+          <li xml:lang="pt">Corrigido: as ligações de rede da sessão live, incluindo as palavras-passe do Wi-Fi, são copiadas para o sistema instalado, por isso não tens de as introduzir de novo após o primeiro reinício.</li>
+          <li xml:lang="de">Behoben: Die Netzwerkverbindungen der Live-Sitzung, einschließlich der WLAN-Passwörter, werden in das installierte System kopiert, sodass du sie nach dem ersten Neustart nicht erneut eingeben musst.</li>
+          <li xml:lang="it">Risolto: le connessioni di rete della sessione live, password Wi-Fi comprese, vengono copiate nel sistema installato, così non devi inserirle di nuovo dopo il primo riavvio.</li>
+          <li xml:lang="ru">Исправлено: сетевые подключения live-сессии, включая пароли Wi-Fi, копируются в установленную систему, поэтому после первой перезагрузки их не нужно вводить заново.</li>
+          <li xml:lang="ro">Corectat: conexiunile de rețea ale sesiunii live, inclusiv parolele Wi-Fi, sunt copiate în sistemul instalat, așa că nu trebuie să le introduci din nou după prima repornire.</li>
+        </ul>
+      </description>
+    </release>
     <release version="3.0.0-9" date="2026-12-11">
       <description>
         <p>Nothing of GRUB is left with Limine or systemd-boot, the presentation shows the new apps, and the installer speaks informally in every language.</p>

@@ -4,10 +4,11 @@
   "editions": {
     "tyron": "Xfce, <b>light and fast</b>.",
     "tyson": "Plasma, <b>powerful and yours to shape</b>.",
-    "boro": "GNOME, <b>clean and modern</b>."
+    "boro": "GNOME, <b>clean and modern</b>.",
+    "sway": "Sway, <b>tiling and keyboard-driven</b>."
   },
   "outroTitle": "One family.",
-  "outroText": "Tyron, Tyson and Boro share the same tools. Soplos Welcome is waiting for you at the first start.",
+  "outroText": "Tyron, Tyson, Boro and Sway share the same tools. Soplos Welcome is waiting for you at the first start.",
   "apps": {
     "welcome": {
       "cat": "Welcome",
@@ -28,6 +29,16 @@
         "APT · Flatpak · Snap",
         "Drivers",
         "Firmware with fwupd"
+      ]
+    },
+    "terminal": {
+      "cat": "Command line",
+      "tag": "Your terminal, <b>made for Soplos</b>.",
+      "desc": "Tabs, split panes and a view of all your tabs at once. It shows images with the kitty graphics protocol, has its own terminal engine and a translucent window in the Soplos colors.",
+      "chips": [
+        "Tabs and panes",
+        "Images",
+        "Soplos colors"
       ]
     },
     "theme-manager": {
@@ -175,7 +186,7 @@
   "soplos": {
     "cat": "The distribution",
     "tag": "Debian, <b>ready to use</b>.",
-    "desc": "The stable base of Debian with its own kernels, Timeshift snapshots on btrfs and three desktops that share the same tools.",
+    "desc": "The stable base of Debian with its own kernels, Timeshift snapshots on btrfs and four desktops that share the same tools.",
     "chips": [
       "Debian base",
       "Soplos kernels",
@@ -184,12 +195,13 @@
     ]
   },
   "familyCat": "The editions",
-  "familyTitle": "Three editions",
+  "familyTitle": "Four editions",
   "installing": "Installing",
   "cards": {
     "tyron": "Light and fast. Runs well with little memory.",
     "tyson": "Powerful and customizable down to the last detail.",
-    "boro": "Clean and modern, with four layouts to choose from."
+    "boro": "Clean and modern, with four layouts to choose from.",
+    "sway": "Tiling windows on Wayland, driven from the keyboard."
   },
   "editionSlides": {
     "tyron": [
@@ -256,6 +268,29 @@
           "Dock",
           "Tiling",
           "GNOME"
+        ]
+      }
+    ],
+    "sway": [
+      {
+        "cat": "Sway · Wayland",
+        "tag": "Windows that <b>tile themselves</b>.",
+        "desc": "Sway arranges your windows in tiles, with no overlaps, and you drive it from the keyboard. It is built for Wayland.",
+        "chips": [
+          "Tiling",
+          "Keyboard",
+          "Wayland"
+        ]
+      },
+      {
+        "cat": "Sway · Wayland",
+        "tag": "Ready <b>from the first login</b>.",
+        "desc": "Soplos brings it set up: a bar, an application launcher, a lock screen, on-screen indicators for volume and brightness, its own login screen and a wallpaper picker.",
+        "chips": [
+          "Bar",
+          "Launcher",
+          "Lock screen",
+          "Wallpapers"
         ]
       }
     ]

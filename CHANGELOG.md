@@ -5,6 +5,17 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/).
 
+## [3.0.1-3] - 2026-12-17
+
+### Added
+
+- Presentation: the Sway edition, with its own drawing (tiled windows and a bar at the bottom), its card in the editions scene and two scenes, and Soplos Terminal, in every edition, right after Store. The closing wall has the 22 apps in rows of eight, the last one centered.
+
+### Changed
+
+- The presentation texts no longer say three editions or three desktops: the title of the editions scene, the description of Soplos Linux and the closing text count Sway too.
+- The footer of the sidebar shows Sway when it is the edition being installed.
+
 ## [3.0.1-2] - 2026-12-17
 
 ### Fixed

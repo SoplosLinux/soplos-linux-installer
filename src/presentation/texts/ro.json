@@ -4,10 +4,11 @@
   "editions": {
     "tyron": "Xfce, <b>ușor și rapid</b>.",
     "tyson": "Plasma, <b>puternic și pe măsura ta</b>.",
-    "boro": "GNOME, <b>curat și modern</b>."
+    "boro": "GNOME, <b>curat și modern</b>.",
+    "sway": "Sway, <b>mozaic și tastatură</b>."
   },
   "outroTitle": "O familie.",
-  "outroText": "Tyron, Tyson și Boro au aceleași instrumente. Soplos Welcome te așteaptă la prima pornire.",
+  "outroText": "Tyron, Tyson, Boro și Sway au aceleași instrumente. Soplos Welcome te așteaptă la prima pornire.",
   "apps": {
     "welcome": {
       "cat": "Bun venit",
@@ -28,6 +29,16 @@
         "APT · Flatpak · Snap",
         "Drivere",
         "Firmware cu fwupd"
+      ]
+    },
+    "terminal": {
+      "cat": "Linia de comandă",
+      "tag": "Terminalul tău, <b>făcut pentru Soplos</b>.",
+      "desc": "File, panouri împărțite și o vedere a tuturor filelor deodată. Afișează imagini prin protocolul grafic kitty, are un motor de terminal propriu și o fereastră translucidă în culorile Soplos.",
+      "chips": [
+        "File și panouri",
+        "Imagini",
+        "Culorile Soplos"
       ]
     },
     "theme-manager": {
@@ -175,7 +186,7 @@
   "soplos": {
     "cat": "Distribuția",
     "tag": "Debian, <b>gata de folosit</b>.",
-    "desc": "Baza stabilă Debian cu kerneluri proprii, instantanee Timeshift pe btrfs și trei desktopuri care au aceleași instrumente.",
+    "desc": "Baza stabilă Debian cu kerneluri proprii, instantanee Timeshift pe btrfs și patru desktopuri care au aceleași instrumente.",
     "chips": [
       "Bază Debian",
       "Kerneluri Soplos",
@@ -184,12 +195,13 @@
     ]
   },
   "familyCat": "Edițiile",
-  "familyTitle": "Trei ediții",
+  "familyTitle": "Patru ediții",
   "installing": "Se instalează",
   "cards": {
     "tyron": "Ușor și rapid. Merge bine cu puțină memorie.",
     "tyson": "Puternic și personalizabil până la ultimul detaliu.",
-    "boro": "Curat și modern, cu patru aranjări la alegere."
+    "boro": "Curat și modern, cu patru aranjări la alegere.",
+    "sway": "Ferestre în mozaic pe Wayland, controlate de la tastatură."
   },
   "editionSlides": {
     "tyron": [
@@ -256,6 +268,29 @@
           "Dock",
           "Tiling",
           "GNOME"
+        ]
+      }
+    ],
+    "sway": [
+      {
+        "cat": "Sway · Wayland",
+        "tag": "Ferestre care <b>se aranjează singure</b>.",
+        "desc": "Sway îți așază ferestrele în mozaic, fără să se suprapună, iar tu îl controlezi de la tastatură. Este făcut pentru Wayland.",
+        "chips": [
+          "Mozaic",
+          "Tastatură",
+          "Wayland"
+        ]
+      },
+      {
+        "cat": "Sway · Wayland",
+        "tag": "Gata <b>de la prima pornire</b>.",
+        "desc": "Soplos îl aduce deja configurat: o bară, un lansator de aplicații, un ecran de blocare, indicatoare pe ecran pentru volum și luminozitate, un ecran de autentificare propriu și un selector de fundaluri.",
+        "chips": [
+          "Bară",
+          "Lansator",
+          "Blocare",
+          "Fundaluri"
         ]
       }
     ]

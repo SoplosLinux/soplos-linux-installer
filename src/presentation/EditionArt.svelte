@@ -5,8 +5,9 @@
   //   Tyron (Xfce): a thin top panel and a dock at the bottom.
   //   Tyson (Plasma): one bottom panel with launcher, tasks and tray.
   //   Boro (GNOME): a top bar with the clock in the middle and a dash.
+  //   Sway: windows tiled edge to edge and a bar at the bottom.
 
-  export let edition: "tyron" | "tyson" | "boro" | string = "tyron";
+  export let edition: "tyron" | "tyson" | "boro" | "sway" | string = "tyron";
   /** Animate the parts in: off for the small cards. */
   export let animated = true;
 
@@ -16,6 +17,7 @@
     tyron: ["#2a1606", "#ff7d2e", "#fec431"],
     tyson: ["#1d0f08", "#ef5a33", "#ffb52e"],
     boro: ["#24130a", "#ff9a1f", "#ffd23f"],
+    sway: ["#1a0e06", "#ff6a1f", "#ffd23f"],
   };
   $: [w0, w1, w2] = WALL[edition] ?? WALL.tyron;
 </script>
@@ -46,7 +48,8 @@
     <path d="M10 150 C 80 120, 140 175, 210 140 S 300 120, 310 132 L310 188 L10 188 Z" fill="rgba(0,0,0,0.25)" class="part p1" />
     <path d="M10 165 C 90 140, 150 190, 230 158 S 300 150, 310 156 L310 188 L10 188 Z" fill="rgba(0,0,0,0.3)" class="part p2" />
 
-    <!-- an open window -->
+    <!-- an open window; Sway tiles its own below -->
+    {#if edition !== "sway"}
     <g class="part p3">
       <rect x="70" y="44" width="150" height="96" rx="6" fill="#1e1e20" stroke="rgba(255,255,255,0.08)" />
       <rect x="70" y="44" width="150" height="15" rx="6" fill="#2a2a2d" />
@@ -59,6 +62,7 @@
       <rect x="126" y="102" width="60" height="5" rx="2.5" fill="rgba(255,255,255,0.12)" />
       <rect x="126" y="116" width="36" height="12" rx="6" fill="#ff7d2e" />
     </g>
+    {/if}
 
     {#if edition === "tyson"}
       <!-- Plasma: one panel at the bottom -->
@@ -85,6 +89,39 @@
         {#each [0, 1, 2, 3, 4] as n}
           <rect x={112 + n * 20} y="167" width="13" height="12" rx="3.5" fill={n === 0 ? "#ff7d2e" : n === 4 ? "rgba(255,255,255,0.35)" : "rgba(255,255,255,0.2)"} />
         {/each}
+      </g>
+    {:else if edition === "sway"}
+      <!-- Sway: three tiles with no overlap, the focused one outlined, and a
+           bar at the bottom with the workspaces and the tray -->
+      <g class="part p3">
+        <rect x="15" y="13" width="141" height="156" rx="2" fill="#1e1e20" stroke="#ff7d2e" stroke-width="2" />
+        <path d="M25 27 L33 33 L25 39" fill="none" stroke="#ff7d2e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+        <rect x="39" y="35" width="22" height="4" rx="2" fill="#fec431" />
+        <rect x="25" y="50" width="86" height="4" rx="2" fill="rgba(255,255,255,0.18)" />
+        <rect x="25" y="60" width="104" height="4" rx="2" fill="rgba(255,255,255,0.12)" />
+        <rect x="25" y="70" width="70" height="4" rx="2" fill="rgba(255,255,255,0.12)" />
+        <rect x="25" y="86" width="96" height="4" rx="2" fill="rgba(255,255,255,0.18)" />
+        <rect x="25" y="96" width="58" height="4" rx="2" fill="rgba(255,255,255,0.12)" />
+        <rect x="160" y="13" width="145" height="75" rx="2" fill="#1e1e20" stroke="rgba(255,255,255,0.14)" stroke-width="2" />
+        <rect x="170" y="24" width="64" height="7" rx="3" fill="#ff7d2e" opacity="0.9" />
+        <rect x="170" y="38" width="104" height="4" rx="2" fill="rgba(255,255,255,0.18)" />
+        <rect x="170" y="48" width="84" height="4" rx="2" fill="rgba(255,255,255,0.12)" />
+        <rect x="170" y="62" width="34" height="12" rx="6" fill="#ff7d2e" />
+        <rect x="160" y="93" width="145" height="76" rx="2" fill="#1e1e20" stroke="rgba(255,255,255,0.14)" stroke-width="2" />
+        <rect x="170" y="105" width="70" height="4" rx="2" fill="rgba(255,255,255,0.18)" />
+        <rect x="170" y="115" width="110" height="4" rx="2" fill="rgba(255,255,255,0.12)" />
+        <rect x="170" y="125" width="92" height="4" rx="2" fill="rgba(255,255,255,0.12)" />
+        <rect x="170" y="135" width="52" height="4" rx="2" fill="rgba(255,255,255,0.12)" />
+      </g>
+      <g class="part p4">
+        <rect x="10" y="174" width="300" height="14" fill="rgba(18,18,20,0.95)" />
+        {#each [0, 1, 2, 3] as n}
+          <rect x={16 + n * 14} y="177" width="10" height="8" rx="2" fill={n === 0 ? "#ff7d2e" : "rgba(255,255,255,0.2)"} />
+        {/each}
+        <rect x="142" y="178.5" width="36" height="5" rx="2.5" fill="rgba(255,255,255,0.4)" />
+        <rect x="262" y="178.5" width="10" height="5" rx="2.5" fill="rgba(255,255,255,0.3)" />
+        <rect x="276" y="178.5" width="10" height="5" rx="2.5" fill="rgba(255,255,255,0.3)" />
+        <rect x="290" y="178.5" width="14" height="5" rx="2.5" fill="rgba(255,255,255,0.3)" />
       </g>
     {:else}
       <!-- Xfce: a thin panel on top and a dock at the bottom -->

@@ -23,6 +23,7 @@
     tyron: "Tyron",
     tyson: "Tyson",
     boro: "Boro",
+    sway: "Sway",
   };
 
   // The Debian revision is not shown: "3.0.0-1-alpha" -> "3.0.0-alpha",

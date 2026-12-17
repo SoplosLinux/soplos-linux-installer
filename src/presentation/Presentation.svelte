@@ -6,14 +6,14 @@
 
   // The presentation shown while Soplos installs (DESIGN.md, section 9), a
   // section of its own with its texts in ./texts. Scenes, in a loop:
-  //   the edition being installed; Soplos Linux, the distribution; the three
+  //   the edition being installed; Soplos Linux, the distribution; the
   //   editions; two scenes on each edition's desktop (the one being installed
   //   first); the programs of this edition one by one; the family.
-  // About 3.5 minutes a loop: an installation takes some 5 on a fast machine.
+  // About 3.6 minutes a loop: an installation takes some 5 on a fast machine.
   // The style comes from soplos-artwork/presentación; sizes follow the box it
   // is drawn in (container units), not the screen.
 
-  /** "tyron", "tyson" or "boro": the edition being installed. */
+  /** "tyron", "tyson", "boro" or "sway": the edition being installed. */
   export let edition = "";
   /** The boot loader chosen: each boot editor only shows with its own loader. */
   export let bootloader = "";
@@ -32,6 +32,7 @@
   const APPS: App[] = [
     { slug: "welcome", name: "Welcome", a1: "#ffd23f", a2: "#ff7a12" },
     { slug: "store", name: "Store", a1: "#ffc21f", a2: "#ff6a12" },
+    { slug: "terminal", name: "Terminal", a1: "#ffb52e", a2: "#ff6a12" },
     { slug: "theme-manager", name: "Theme Manager", a1: "#ffb52e", a2: "#ff5a14", only: ["tyron"] },
     { slug: "look-manager", name: "Look Manager", a1: "#ffb52e", a2: "#ff6a12", only: ["tyson"] },
     { slug: "layout-switcher", name: "Layout Switcher", a1: "#ffd23f", a2: "#ff6a12", only: ["boro"] },
@@ -48,7 +49,7 @@
     { slug: "sys-cleaner", name: "Sys Cleaner", a1: "#ffa21f", a2: "#ff4a14" },
   ];
 
-  /** The whole family for the last scene: all twenty-one, of every edition
+  /** The whole family for the last scene: all twenty-two, of every edition
    * and boot loader. The ones that are not on the installed system have no
    * scene of their own: Panel (optional), the live ones and the developer
    * tools. */
@@ -65,6 +66,7 @@
     { id: "tyron", name: "Tyron", desktop: "Xfce" },
     { id: "tyson", name: "Tyson", desktop: "KDE Plasma" },
     { id: "boro", name: "Boro", desktop: "GNOME" },
+    { id: "sway", name: "Sway", desktop: "Wayland" },
   ] as const;
 
   $: t = textsFor($locale);
@@ -80,7 +82,7 @@
     | { kind: "app"; app: App }
     | { kind: "outro" };
 
-  /** The edition being installed first, then the other two. */
+  /** The edition being installed first, then the others. */
   $: editionOrder = [...EDITIONS].sort((a, b) => Number(b.id === edition) - Number(a.id === edition));
   $: scenes = [
     { kind: "intro" },
@@ -96,6 +98,7 @@
     tyron: ["#ffc21f", "#ff7d2e"],
     tyson: ["#ffb52e", "#ef5a33"],
     boro: ["#ffd23f", "#ff9a1f"],
+    sway: ["#ffd23f", "#ff5a2e"],
   };
 
   // The background stays; only the elements change. A scene first plays
@@ -773,9 +776,9 @@
     position: relative;
     z-index: 1;
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 2cqw;
-    width: min(88cqw, 760px);
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.6cqw;
+    width: min(92cqw, 880px);
     margin-top: 2cqh;
   }
   .edition {
@@ -832,14 +835,16 @@
     color: var(--mut);
   }
   .wall {
-    display: grid;
-    /* Twenty-one apps: three rows of seven. */
-    grid-template-columns: repeat(7, 1fr);
-    gap: clamp(6px, 1.6cqw, 18px);
-    width: min(80cqw, 630px);
+    /* Twenty-two apps: rows of eight, the last one centered. */
+    --g: clamp(6px, 1.6cqw, 18px);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--g);
+    width: min(84cqw, 700px);
   }
   .wall img {
-    width: 100%;
+    width: calc((100% - 7 * var(--g)) / 8);
     aspect-ratio: 1;
     object-fit: contain;
     opacity: 0;

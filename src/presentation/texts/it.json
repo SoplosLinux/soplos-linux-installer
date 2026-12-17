@@ -4,10 +4,11 @@
   "editions": {
     "tyron": "Xfce, <b>leggero e veloce</b>.",
     "tyson": "Plasma, <b>potente e su misura</b>.",
-    "boro": "GNOME, <b>pulito e moderno</b>."
+    "boro": "GNOME, <b>pulito e moderno</b>.",
+    "sway": "Sway, <b>a mosaico e da tastiera</b>."
   },
   "outroTitle": "Una famiglia.",
-  "outroText": "Tyron, Tyson e Boro condividono gli stessi strumenti. Soplos Welcome ti aspetta al primo avvio.",
+  "outroText": "Tyron, Tyson, Boro e Sway condividono gli stessi strumenti. Soplos Welcome ti aspetta al primo avvio.",
   "apps": {
     "welcome": {
       "cat": "Benvenuto",
@@ -28,6 +29,16 @@
         "APT · Flatpak · Snap",
         "Driver",
         "Firmware con fwupd"
+      ]
+    },
+    "terminal": {
+      "cat": "Riga di comando",
+      "tag": "Il tuo terminale, <b>fatto per Soplos</b>.",
+      "desc": "Schede, pannelli divisi e una vista di tutte le schede insieme. Mostra immagini con il protocollo grafico di kitty, ha un motore di terminale tutto suo e una finestra traslucida con i colori di Soplos.",
+      "chips": [
+        "Schede e pannelli",
+        "Immagini",
+        "Colori Soplos"
       ]
     },
     "theme-manager": {
@@ -175,7 +186,7 @@
   "soplos": {
     "cat": "La distribuzione",
     "tag": "Debian, <b>pronta all’uso</b>.",
-    "desc": "La base stabile di Debian con kernel propri, snapshot di Timeshift su btrfs e tre desktop che condividono gli stessi strumenti.",
+    "desc": "La base stabile di Debian con kernel propri, snapshot di Timeshift su btrfs e quattro desktop che condividono gli stessi strumenti.",
     "chips": [
       "Base Debian",
       "Kernel Soplos",
@@ -184,12 +195,13 @@
     ]
   },
   "familyCat": "Le edizioni",
-  "familyTitle": "Tre edizioni",
+  "familyTitle": "Quattro edizioni",
   "installing": "In installazione",
   "cards": {
     "tyron": "Leggero e veloce. Funziona bene con poca memoria.",
     "tyson": "Potente e personalizzabile fino all’ultimo dettaglio.",
-    "boro": "Pulito e moderno, con quattro disposizioni tra cui scegliere."
+    "boro": "Pulito e moderno, con quattro disposizioni tra cui scegliere.",
+    "sway": "Finestre a mosaico su Wayland, gestite da tastiera."
   },
   "editionSlides": {
     "tyron": [
@@ -256,6 +268,29 @@
           "Dock",
           "Tiling",
           "GNOME"
+        ]
+      }
+    ],
+    "sway": [
+      {
+        "cat": "Sway · Wayland",
+        "tag": "Finestre che <b>si dispongono da sole</b>.",
+        "desc": "Sway dispone le tue finestre a mosaico, senza sovrapporle, e lo gestisci con la tastiera. È pensato per Wayland.",
+        "chips": [
+          "Mosaico",
+          "Tastiera",
+          "Wayland"
+        ]
+      },
+      {
+        "cat": "Sway · Wayland",
+        "tag": "Pronto <b>dal primo avvio</b>.",
+        "desc": "Soplos lo porta già configurato: una barra, un lanciatore di applicazioni, una schermata di blocco, indicatori a schermo per volume e luminosità, una schermata di accesso tutta sua e un selettore di sfondi.",
+        "chips": [
+          "Barra",
+          "Lanciatore",
+          "Blocco",
+          "Sfondi"
         ]
       }
     ]

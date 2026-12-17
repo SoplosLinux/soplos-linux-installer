@@ -193,6 +193,7 @@ pub fn configure(ctx: &mut Ctx, plan: &Plan) -> Result<(), String> {
         default_locale.push_str(&format!("{var}={formats}\n"));
     }
     ctx.write(&t("/etc/default/locale"), &default_locale)?;
+    ctx.write(&t("/etc/locale.conf"), &default_locale)?;
 
     // Keyboard: the console and X11 read /etc/default/keyboard; systemd's
     // localed (Plasma, GNOME) reads the xorg.conf.d file.
@@ -338,9 +339,38 @@ pub fn display_manager(ctx: &mut Ctx, edition: &EditionData, plan: &Plan) -> Res
                 let _ = ctx.chroot(&["chown", "-R", "plasmalogin:plasmalogin", "/var/lib/plasmalogin/.config"], None);
             }
         }
+        "greetd" => {
+            ctx.edit(&t("/etc/greetd/config.toml"), "no live autologin", strip_greetd_initial_session)?;
+            ctx.run("rm", &["-f", &t("/etc/soplos-sway/autologin")], None)?;
+        }
         _ => {}
     }
     Ok(())
+}
+
+/// Removes the `[initial_session]` block from `/etc/greetd/config.toml` so
+/// the installed system boots into the greeter instead of auto-logging in as
+/// the deleted live user.
+fn strip_greetd_initial_session(text: &str) -> String {
+    let mut out = Vec::new();
+    let mut skipping = false;
+    for line in text.lines() {
+        let trimmed = line.trim();
+        if trimmed.starts_with('[') && trimmed.ends_with(']') {
+            skipping = trimmed == "[initial_session]";
+            if skipping {
+                continue;
+            }
+        }
+        if !skipping {
+            out.push(line);
+        }
+    }
+    let mut result = out.join("\n");
+    if !result.is_empty() && !result.ends_with('\n') {
+        result.push('\n');
+    }
+    result
 }
 
 /// Seconds since the epoch of the `Date:` header of an HTTP answer.

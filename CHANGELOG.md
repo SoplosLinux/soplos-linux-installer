@@ -5,6 +5,20 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/).
 
+## [3.0.1-2] - 2026-12-17
+
+### Fixed
+
+- The package did not ship `sway.json` in `/usr/share/soplos-linux-installer/editions/`, because `tauri.conf.json` listed only the Boro, Tyron and Tyson files. It is listed now, so the Sway edition data is installed with the package like the others.
+
+## [3.0.1-1] - 2026-12-17
+
+### Added
+
+- Support for Soplos Linux Sway (`sway`) edition: edition detection, `sway.json` metadata,
+  `greetd` live autologin cleanup (`[initial_session]` in `/etc/greetd/config.toml` and
+  `/etc/soplos-sway/autologin`), and live keyboard layout switching via `swaymsg`.
+
 ## [3.0.1] - 2026-12-15
 
 ### Fixed

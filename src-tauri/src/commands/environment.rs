@@ -8,7 +8,7 @@ use std::path::Path;
 
 #[derive(Serialize)]
 pub struct EnvironmentInfo {
-    /// "tyron" (Xfce), "tyson" (Plasma), "boro" (GNOME) or "unknown".
+    /// "tyron" (Xfce), "tyson" (Plasma), "boro" (GNOME), "sway" (Sway) or "unknown".
     pub edition: String,
     /// "uefi" or "bios": it decides which boot loaders can be offered.
     pub firmware: String,
@@ -22,6 +22,8 @@ fn desktop_environment() -> String {
         "kde"
     } else if current_desktop.contains("xfce") {
         "xfce"
+    } else if current_desktop.contains("sway") || std::env::var("SWAYSOCK").is_ok() {
+        "sway"
     } else {
         "unknown"
     }
@@ -32,7 +34,7 @@ fn desktop_environment() -> String {
 pub fn edition() -> String {
     if let Ok(content) = fs::read_to_string("/etc/soplos-edition") {
         let content = content.trim().to_lowercase();
-        for name in ["tyron", "tyson", "boro"] {
+        for name in ["tyron", "tyson", "boro", "sway"] {
             if content.contains(name) {
                 return name.to_string();
             }
@@ -43,6 +45,7 @@ pub fn edition() -> String {
         "xfce" => "tyron",
         "kde" => "tyson",
         "gnome" => "boro",
+        "sway" => "sway",
         _ => "unknown",
     }
     .to_string()

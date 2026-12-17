@@ -202,6 +202,10 @@ pub fn set_live_keyboard(layout: String, variant: String) -> Result<(), String> 
         }
         return run("dbus-send", &["--session", "--type=signal", "/Layouts", "org.kde.keyboard.reloadConfig"]);
     }
+    if desktop.contains("sway") || std::env::var("SWAYSOCK").is_ok() {
+        run("swaymsg", &["input", "type:keyboard", "xkb_layout", layout.as_str()])?;
+        return run("swaymsg", &["input", "type:keyboard", "xkb_variant", variant.as_str()]);
+    }
     Err("unsupported session".into())
 }
 

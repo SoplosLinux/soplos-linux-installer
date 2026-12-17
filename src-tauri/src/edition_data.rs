@@ -33,7 +33,7 @@ pub struct EditionData {
     /// A geolocation service that answers {"time_zone": "Europe/Madrid"} (the
     /// one Calamares uses). It picks the time zone the map starts on.
     pub geoip_url: Option<String>,
-    /// "lightdm", "gdm3" or "plasmalogin": whose live autologin is removed
+    /// "lightdm", "gdm3", "plasmalogin" or "greetd": whose live autologin is removed
     /// and what is set up for it (DESIGN.md, section 10).
     #[serde(default)]
     pub display_manager: String,
@@ -55,6 +55,7 @@ fn built_in(codename: &str) -> Option<&'static str> {
         "boro" => Some(include_str!("../resources/editions/boro.json")),
         "tyron" => Some(include_str!("../resources/editions/tyron.json")),
         "tyson" => Some(include_str!("../resources/editions/tyson.json")),
+        "sway" => Some(include_str!("../resources/editions/sway.json")),
         _ => None,
     }
 }
@@ -79,7 +80,7 @@ mod tests {
 
     #[test]
     fn the_built_in_editions_parse() {
-        for codename in ["boro", "tyron", "tyson"] {
+        for codename in ["boro", "tyron", "tyson", "sway"] {
             let data: EditionData = serde_json::from_str(built_in(codename).unwrap()).unwrap();
             assert_eq!(data.codename, codename);
             assert!(data.requirements.disk_gb.is_some() && data.requirements.memory_gb.is_some());

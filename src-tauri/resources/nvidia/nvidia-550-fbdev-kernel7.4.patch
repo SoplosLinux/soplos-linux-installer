@@ -1,0 +1,61 @@
+# NVIDIA 550.163.01: Linux 7.4 fbdev include compatibility.
+#
+# Linux 7.4 moved drm_fb_helper.h to drm/clients/drm_fbdev_helper.h. Use the
+# new header when it exists and keep the old one for older kernels. Apply from
+# the source root (Debian nvidia-kernel-source, proprietary layout).
+--- a/conftest.sh
++++ b/conftest.sh
+@@ -6823,7 +6823,11 @@
+             # in v6.11.
+             #
+             CODE="
+-            #include <drm/drm_fb_helper.h>
++            #if __has_include(<drm/clients/drm_fbdev_helper.h>)
++#include <drm/clients/drm_fbdev_helper.h>
++#else
++#include <drm/drm_fb_helper.h>
++#endif
+             #if defined(NV_DRM_DRM_FBDEV_GENERIC_H_PRESENT)
+             #include <drm/drm_fbdev_generic.h>
+             #endif
+@@ -6843,7 +6847,11 @@
+             # 1000634477d8 ("drm/fbdev-ttm:Convert to client-setup") in v6.13.
+             #
+             CODE="
+-            #include <drm/drm_fb_helper.h>
++            #if __has_include(<drm/clients/drm_fbdev_helper.h>)
++#include <drm/clients/drm_fbdev_helper.h>
++#else
++#include <drm/drm_fb_helper.h>
++#endif
+             #if defined(NV_DRM_DRM_FBDEV_TTM_H_PRESENT)
+             #include <drm/drm_fbdev_ttm.h>
+             #endif
+@@ -6865,7 +6873,11 @@
+             # in linux-next b86711c6d6e2.
+             #
+             CODE="
+-            #include <drm/drm_fb_helper.h>
++            #if __has_include(<drm/clients/drm_fbdev_helper.h>)
++#include <drm/clients/drm_fbdev_helper.h>
++#else
++#include <drm/drm_fb_helper.h>
++#endif
+             #if defined(NV_DRM_DRM_CLIENT_SETUP_H_PRESENT)
+             #include <drm/drm_client_setup.h>
+             #elif defined(NV_DRM_CLIENTS_DRM_CLIENT_SETUP_H_PRESENT)
+--- a/nvidia-drm/nvidia-drm-drv.c
++++ b/nvidia-drm/nvidia-drm-drv.c
+@@ -73,8 +73,12 @@
+ #endif
+ 
+ #if defined(NV_DRM_FBDEV_AVAILABLE)
++#if __has_include(<drm/clients/drm_fbdev_helper.h>)
++#include <drm/clients/drm_fbdev_helper.h>
++#else
+ #include <drm/drm_fb_helper.h>
+ #endif
++#endif
+ 
+ #if defined(NV_DRM_DRM_CLIENT_SETUP_H_PRESENT)
+ #include <drm/drm_client_setup.h>

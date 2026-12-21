@@ -2,17 +2,15 @@
 #
 # Linux 7.4 removed drm_crtc_funcs.reset, drm_plane_funcs.reset and the helpers
 # drm_atomic_helper_crtc_reset()/drm_atomic_helper_plane_reset() (replaced by
-# the atomic_create_state callbacks, present since 7.3), removed VM_SPECIAL and
-# renamed is_vm_hugetlb_page() to vma_is_hugetlb(). NVIDIA 620.85.02 handles all
-# three; this is the same change taken to 580.196.11. Apply from kernel-open/.
+# the atomic_create_state callbacks, present since 7.3). NVIDIA 620.85.02
+# handles it with the same change; this is that change taken to 580.196.11.
+# Apply from kernel-open/.
 --- a/conftest.sh
 +++ b/conftest.sh
-@@ -2279,6 +2279,91 @@
-             else
-                 echo "#define NV_DRM_MODESET_LOCK_ALL_END_ARGUMENT_COUNT 0" | append_conftest "functions"
+@@ -2281,6 +2281,74 @@
              fi
-+        ;;
-+
+         ;;
+ 
 +        drm_atomic_helper_crtc_state_init)
 +            #
 +            # Determine if __drm_atomic_helper_crtc_state_init is present.
@@ -81,24 +79,9 @@
 +            compile_check_conftest "$CODE" "NV_DRM_PLANE_FUNCS_HAS_ATOMIC_CREATE_STATE" "" "types"
 +        ;;
 +
-+        vma_is_hugetlb)
-+            #
-+            # Determine if the vma_is_hugetlb() function is present.
-+            #
-+            # Renamed from is_vm_hugetlb_page to vma_is_hugetlb by commit
-+            # f4e6fe618ad6 ("mm: rename is_vm_hugetlb_page() to vma_is_hugetlb()") in
-+            # v7.4.
-+            #
-+            CODE="
-+            #include <linux/hugetlb.h>
-+            void conftest_vma_is_hugetlb(void) {
-+                vma_is_hugetlb();
-+            }"
-+
-+            compile_check_conftest "$CODE" "NV_VMA_IS_HUGETLB_PRESENT" "" "functions"
-         ;;
- 
          vm_ops_fault_removed_vma_arg)
+             #
+             # Determine if vma.vm_ops.fault takes (vma, vmf), or just (vmf)
 --- a/nvidia-drm/nvidia-drm-crtc.c
 +++ b/nvidia-drm/nvidia-drm-crtc.c
 @@ -1912,6 +1912,31 @@
@@ -218,46 +201,3 @@
 +NV_CONFTEST_TYPE_COMPILE_TESTS += drm_plane_funcs_has_atomic_create_state
  NV_CONFTEST_TYPE_COMPILE_TESTS += drm_fb_create_takes_format_info
  NV_CONFTEST_TYPE_COMPILE_TESTS += drm_atomic_commit_struct_present
---- a/nvidia-uvm/nvidia-uvm.Kbuild
-+++ b/nvidia-uvm/nvidia-uvm.Kbuild
-@@ -49,6 +49,7 @@
- NV_OBJECTS_DEPEND_ON_CONFTEST += $(NVIDIA_UVM_OBJECTS)
- 
- NV_CONFTEST_FUNCTION_COMPILE_TESTS += list_is_first
-+NV_CONFTEST_FUNCTION_COMPILE_TESTS += vma_is_hugetlb
- NV_CONFTEST_FUNCTION_COMPILE_TESTS += ioasid_get
- NV_CONFTEST_FUNCTION_COMPILE_TESTS += mm_pasid_drop
- NV_CONFTEST_FUNCTION_COMPILE_TESTS += iommu_sva_bind_device_has_drvdata_arg
---- a/nvidia-uvm/uvm_hmm.c
-+++ b/nvidia-uvm/uvm_hmm.c
-@@ -102,6 +102,18 @@
-     return folio_test_swapcache(page_folio(page));
- #else
-     return PageSwapCache(page);
-+#endif
-+}
-+
-+// The function is_vm_hugetlb_page() was renamed to vma_is_hugetlb() after
-+// f4e6fe618ad6 ("mm: rename is_vm_hugetlb_page() to vma_is_hugetlb()") in
-+// v7.4.
-+static __always_inline bool nv_vma_is_hugetlb(struct vm_area_struct *vma)
-+{
-+#if defined(NV_VMA_IS_HUGETLB_PRESENT)
-+    return vma_is_hugetlb(vma);
-+#else
-+    return is_vm_hugetlb_page(vma);
- #endif
- }
- 
-@@ -3971,9 +3983,9 @@
-     // TODO: Bug 3660968: add support for file-backed migrations.
-     // TODO: Bug 3368756: add support for transparent huge page migrations.
-     return !vma_is_anonymous(vma) ||
--           (vma->vm_flags & VM_SPECIAL) ||
-+           (vma->vm_flags & (VM_IO | VM_DONTEXPAND | VM_PFNMAP | VM_MIXEDMAP)) ||
-            vma_is_dax(vma) ||
--           is_vm_hugetlb_page(vma);
-+           nv_vma_is_hugetlb(vma);
- }
- 
- #endif // UVM_IS_CONFIG_HMM()

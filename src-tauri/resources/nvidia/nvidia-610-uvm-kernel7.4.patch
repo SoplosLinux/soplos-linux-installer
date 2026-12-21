@@ -1,0 +1,48 @@
+# NVIDIA 610.57.04: Linux 7.4 UVM compatibility.
+#
+# Linux 7.4 removed VM_SPECIAL and renamed is_vm_hugetlb_page() to
+# vma_is_hugetlb(). The conftest.sh test is in
+# nvidia-vma-is-hugetlb-kernel7.4.patch. Apply from kernel-open/.
+--- a/nvidia-uvm/nvidia-uvm.Kbuild
++++ b/nvidia-uvm/nvidia-uvm.Kbuild
+@@ -49,6 +49,7 @@
+ NV_OBJECTS_DEPEND_ON_CONFTEST += $(NVIDIA_UVM_OBJECTS)
+ 
+ NV_CONFTEST_FUNCTION_COMPILE_TESTS += list_is_first
++NV_CONFTEST_FUNCTION_COMPILE_TESTS += vma_is_hugetlb
+ NV_CONFTEST_FUNCTION_COMPILE_TESTS += ioasid_get
+ NV_CONFTEST_FUNCTION_COMPILE_TESTS += mm_pasid_drop
+ NV_CONFTEST_FUNCTION_COMPILE_TESTS += iommu_sva_bind_device_has_drvdata_arg
+--- a/nvidia-uvm/uvm_hmm.c
++++ b/nvidia-uvm/uvm_hmm.c
+@@ -94,6 +94,18 @@
+ #endif
+ }
+ 
++// The function is_vm_hugetlb_page() was renamed to vma_is_hugetlb() after
++// f4e6fe618ad6 ("mm: rename is_vm_hugetlb_page() to vma_is_hugetlb()") in
++// v7.4.
++static __always_inline bool nv_vma_is_hugetlb(struct vm_area_struct *vma)
++{
++#if defined(NV_VMA_IS_HUGETLB_PRESENT)
++    return vma_is_hugetlb(vma);
++#else
++    return is_vm_hugetlb_page(vma);
++#endif
++}
++
+ typedef struct
+ {
+     uvm_processor_id_t processor_id;
+@@ -4021,9 +4033,9 @@
+     // TODO: Bug 3660968: add support for file-backed migrations.
+     // TODO: Bug 3368756: add support for transparent huge page migrations.
+     return !vma_is_anonymous(vma) ||
+-           (vma->vm_flags & VM_SPECIAL) ||
++           (vma->vm_flags & (VM_IO | VM_DONTEXPAND | VM_PFNMAP | VM_MIXEDMAP)) ||
+            vma_is_dax(vma) ||
+-           is_vm_hugetlb_page(vma);
++           nv_vma_is_hugetlb(vma);
+ }
+ 
+ #endif // UVM_IS_CONFIG_HMM()

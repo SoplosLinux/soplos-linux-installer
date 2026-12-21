@@ -5,6 +5,12 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/).
 
+## [3.0.1-5] - 2026-12-21
+
+### Fixed
+
+- NVIDIA drivers on Linux 7.4, for real: the previous version tried the 580 patch and then the 550 patch on every source, and the 580 patch mixed the DRM and UVM changes. The patches are now those of nvidia-patches 1.7.2, one file per part and branch (550, 580, 590, 610 and 620), applied only to the branch found in `/usr/src` and with a check of its own for each part: DRM reset for 550, 580, 590 and 610, fbdev header for all five, UVM for 580, 590, 610 and 620. NVIDIA 620.85.02 already has them and is left untouched, and sources touched by an earlier 1.7.0 or 1.7.1 are repaired. The old 550 fallback is gone, so a 580 source no longer receives the 550 patch.
+
 ## [3.0.1-4] - 2026-12-21
 
 ### Added

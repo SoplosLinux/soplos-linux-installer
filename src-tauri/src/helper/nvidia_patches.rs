@@ -662,12 +662,25 @@ if grep -q "CONFIG_CC_IS_CLANG=y" "/boot/config-$KVER" 2>/dev/null; then
 fi
 "#;
 
-// Linux 7.4 for the NVIDIA open modules 580, 590 and 610 (the same file applies to
-// the three, with fuzz at most 1), and for the 550 of Debian. NVIDIA 620.85.02
-// already has the change and needs neither. They are the files of
-// nvidia-patches/patches/nvidia-{580,550}-kernel7.4.patch.
-const NV_OPEN_KERNEL74_PATCH: &str = include_str!("../../resources/nvidia/nvidia-580-kernel7.4.patch");
-const NV_550_KERNEL74_PATCH: &str = include_str!("../../resources/nvidia/nvidia-550-kernel7.4.patch");
+// Linux 7.4 for the NVIDIA open modules 580, 590, 610 and 620.70.10, and for
+// the 550 of Debian: the DRM atomic_create_state change (except 620.70.10),
+// the drm_fbdev_helper.h include, the vma_is_hugetlb() conftest probe and the
+// UVM changes. NVIDIA 620.85.02 already has all of them and needs no patch.
+// They are the files of nvidia-patches/patches/nvidia-*-kernel7.4.patch.
+const NV_550_CRTC_KERNEL74_PATCH: &str = include_str!("../../resources/nvidia/nvidia-550-kernel7.4.patch");
+const NV_550_FBDEV_KERNEL74_PATCH: &str = include_str!("../../resources/nvidia/nvidia-550-fbdev-kernel7.4.patch");
+const NV_580_CRTC_KERNEL74_PATCH: &str = include_str!("../../resources/nvidia/nvidia-580-kernel7.4.patch");
+const NV_580_FBDEV_KERNEL74_PATCH: &str = include_str!("../../resources/nvidia/nvidia-580-fbdev-kernel7.4.patch");
+const NV_580_UVM_KERNEL74_PATCH: &str = include_str!("../../resources/nvidia/nvidia-580-uvm-kernel7.4.patch");
+const NV_590_CRTC_KERNEL74_PATCH: &str = include_str!("../../resources/nvidia/nvidia-590-kernel7.4.patch");
+const NV_590_FBDEV_KERNEL74_PATCH: &str = include_str!("../../resources/nvidia/nvidia-590-fbdev-kernel7.4.patch");
+const NV_590_UVM_KERNEL74_PATCH: &str = include_str!("../../resources/nvidia/nvidia-590-uvm-kernel7.4.patch");
+const NV_610_CRTC_KERNEL74_PATCH: &str = include_str!("../../resources/nvidia/nvidia-610-kernel7.4.patch");
+const NV_610_FBDEV_KERNEL74_PATCH: &str = include_str!("../../resources/nvidia/nvidia-610-fbdev-kernel7.4.patch");
+const NV_610_UVM_KERNEL74_PATCH: &str = include_str!("../../resources/nvidia/nvidia-610-uvm-kernel7.4.patch");
+const NV_620_FBDEV_KERNEL74_PATCH: &str = include_str!("../../resources/nvidia/nvidia-620-fbdev-kernel7.4.patch");
+const NV_620_UVM_KERNEL74_PATCH: &str = include_str!("../../resources/nvidia/nvidia-620-uvm-kernel7.4.patch");
+const NV_VMA_IS_HUGETLB_KERNEL74_PATCH: &str = include_str!("../../resources/nvidia/nvidia-vma-is-hugetlb-kernel7.4.patch");
 
 pub fn nvidia_dkms_patch_commands() -> String {
     let mmap_patch = NV_MMAP_VMA_LOCK_PATCH.replace('\'', "'\\''");
@@ -675,8 +688,20 @@ pub fn nvidia_dkms_patch_commands() -> String {
     let dmem_patch = NV_DMEM_CGROUP_INIT_PATCH.replace('\'', "'\\''");
     let compat550_patch = NV_550_KERNEL72_COMPAT_PATCH.replace('\'', "'\\''");
     let compat590_patch = NV_590_KERNEL72_COMPAT_PATCH.replace('\'', "'\\''");
-    let open74_patch = NV_OPEN_KERNEL74_PATCH.replace('\'', "'\\''");
-    let p550_74_patch = NV_550_KERNEL74_PATCH.replace('\'', "'\\''");
+    let crtc_550 = NV_550_CRTC_KERNEL74_PATCH.replace('\'', "'\\''");
+    let fbdev_550 = NV_550_FBDEV_KERNEL74_PATCH.replace('\'', "'\\''");
+    let crtc_580 = NV_580_CRTC_KERNEL74_PATCH.replace('\'', "'\\''");
+    let fbdev_580 = NV_580_FBDEV_KERNEL74_PATCH.replace('\'', "'\\''");
+    let uvm_580 = NV_580_UVM_KERNEL74_PATCH.replace('\'', "'\\''");
+    let crtc_590 = NV_590_CRTC_KERNEL74_PATCH.replace('\'', "'\\''");
+    let fbdev_590 = NV_590_FBDEV_KERNEL74_PATCH.replace('\'', "'\\''");
+    let uvm_590 = NV_590_UVM_KERNEL74_PATCH.replace('\'', "'\\''");
+    let crtc_610 = NV_610_CRTC_KERNEL74_PATCH.replace('\'', "'\\''");
+    let fbdev_610 = NV_610_FBDEV_KERNEL74_PATCH.replace('\'', "'\\''");
+    let uvm_610 = NV_610_UVM_KERNEL74_PATCH.replace('\'', "'\\''");
+    let fbdev_620 = NV_620_FBDEV_KERNEL74_PATCH.replace('\'', "'\\''");
+    let uvm_620 = NV_620_UVM_KERNEL74_PATCH.replace('\'', "'\\''");
+    let vma_probe = NV_VMA_IS_HUGETLB_KERNEL74_PATCH.replace('\'', "'\\''");
 
     format!(
         "for NVIDIA_SRC in /usr/src/nvidia-*/; do \
@@ -748,24 +773,73 @@ pub fn nvidia_dkms_patch_commands() -> String {
         echo \"Warning: NVIDIA 590 compatibility patch does not apply cleanly to ${{NV_ROOT}} - DKMS may fail.\"; \
       fi; \
     fi; \
-    NV_CRTC=\"${{NV_ROOT}}nvidia-drm/nvidia-drm-crtc.c\"; \
-    if [ -f \"$NV_CRTC\" ] && \
-       grep -q 'drm_atomic_helper_plane_reset(plane)' \"$NV_CRTC\" 2>/dev/null && \
-       ! grep -q 'NV_DRM_PLANE_FUNCS_HAS_ATOMIC_CREATE_STATE' \"$NV_CRTC\" 2>/dev/null; then \
-      NV_P74_DONE=0; \
-      for NV_P74 in '{open74_patch}' '{p550_74_patch}'; do \
-        if printf '%s' \"$NV_P74\" | patch --fuzz=5 -p1 -d \"$NV_ROOT\" --dry-run > /dev/null 2>&1; then \
-          echo \"Applying NVIDIA Linux 7.4 compatibility patch to ${{NV_ROOT}}...\"; \
-          printf '%s' \"$NV_P74\" | patch --fuzz=5 -p1 -d \"$NV_ROOT\" && NV_P74_DONE=1; \
-          break; \
-        fi; \
-      done; \
-      if [ \"$NV_P74_DONE\" = 1 ]; then \
-        echo \"NVIDIA 7.4 compatibility patch applied.\"; \
-      else \
-        echo \"Warning: no NVIDIA 7.4 compatibility patch applies cleanly to ${{NV_ROOT}} - DKMS may fail.\"; \
-      fi; \
-    fi; \
+          NV_BRANCH=''; \
+          case \"$NVIDIA_SRC\" in \
+            *nvidia-550*|*nvidia-open-550*|*nvidia-kernel-550*) NV_BRANCH=550 ;; \
+            *nvidia-580*|*nvidia-open-580*|*nvidia-kernel-580*) NV_BRANCH=580 ;; \
+            *nvidia-590*|*nvidia-open-590*|*nvidia-kernel-590*) NV_BRANCH=590 ;; \
+            *nvidia-610*|*nvidia-open-610*|*nvidia-kernel-610*) NV_BRANCH=610 ;; \
+            *nvidia-620*|*nvidia-open-620*|*nvidia-kernel-620*) NV_BRANCH=620 ;; \
+          esac; \
+          NV_P74_CRTC=''; NV_P74_FBDEV=''; NV_P74_VMA=''; NV_P74_UVM=''; \
+          case \"$NV_BRANCH\" in \
+            550) NV_P74_CRTC='{crtc_550}'; NV_P74_FBDEV='{fbdev_550}' ;; \
+            580) NV_P74_CRTC='{crtc_580}'; NV_P74_FBDEV='{fbdev_580}'; NV_P74_VMA='{vma_probe}'; NV_P74_UVM='{uvm_580}' ;; \
+            590) NV_P74_CRTC='{crtc_590}'; NV_P74_FBDEV='{fbdev_590}'; NV_P74_VMA='{vma_probe}'; NV_P74_UVM='{uvm_590}' ;; \
+            610) NV_P74_CRTC='{crtc_610}'; NV_P74_FBDEV='{fbdev_610}'; NV_P74_VMA='{vma_probe}'; NV_P74_UVM='{uvm_610}' ;; \
+            620) NV_P74_FBDEV='{fbdev_620}'; NV_P74_VMA='{vma_probe}'; NV_P74_UVM='{uvm_620}' ;; \
+          esac; \
+          NV_CRTC=\"$NV_ROOT/nvidia-drm/nvidia-drm-crtc.c\"; \
+          if [ -n \"$NV_P74_CRTC\" ] && [ -f \"$NV_CRTC\" ] && \
+             grep -q 'drm_atomic_helper_plane_reset(plane)' \"$NV_CRTC\" 2>/dev/null && \
+             ! grep -q 'NV_DRM_PLANE_FUNCS_HAS_ATOMIC_CREATE_STATE' \"$NV_CRTC\" 2>/dev/null; then \
+            if printf '%s' \"$NV_P74_CRTC\" | patch -N --batch --fuzz=5 -p1 -d \"$NV_ROOT\" --dry-run > /dev/null 2>&1; then \
+              echo \"Applying NVIDIA Linux 7.4 DRM patch ($NV_BRANCH) to $NV_ROOT...\"; \
+              printf '%s' \"$NV_P74_CRTC\" | patch -N --batch --fuzz=5 -p1 -d \"$NV_ROOT\" && \
+              echo \"NVIDIA Linux 7.4 DRM patch applied.\" || \
+              echo \"Warning: NVIDIA Linux 7.4 DRM patch failed for $NV_ROOT - DKMS may fail.\"; \
+            else \
+              echo \"Warning: NVIDIA Linux 7.4 DRM patch does not apply cleanly to $NV_ROOT - DKMS may fail.\"; \
+            fi; \
+          fi; \
+          NV_FBDEV_DRV=\"$NV_ROOT/nvidia-drm/nvidia-drm-drv.c\"; \
+          if [ -n \"$NV_P74_FBDEV\" ] && [ -f \"$NV_FBDEV_DRV\" ] && \
+             grep -q 'drm/drm_fb_helper.h' \"$NV_FBDEV_DRV\" 2>/dev/null && \
+             ! grep -q 'drm_fbdev_helper.h' \"$NV_FBDEV_DRV\" 2>/dev/null; then \
+            if printf '%s' \"$NV_P74_FBDEV\" | patch -N --batch --fuzz=5 -p1 -d \"$NV_ROOT\" --dry-run > /dev/null 2>&1; then \
+              echo \"Applying NVIDIA Linux 7.4 fbdev patch ($NV_BRANCH) to $NV_ROOT...\"; \
+              printf '%s' \"$NV_P74_FBDEV\" | patch -N --batch --fuzz=5 -p1 -d \"$NV_ROOT\" && \
+              echo \"NVIDIA Linux 7.4 fbdev patch applied.\" || \
+              echo \"Warning: NVIDIA Linux 7.4 fbdev patch failed for $NV_ROOT - DKMS may fail.\"; \
+            else \
+              echo \"Warning: NVIDIA Linux 7.4 fbdev patch does not apply cleanly to $NV_ROOT - DKMS may fail.\"; \
+            fi; \
+          fi; \
+          NV_CONFTEST=\"$NV_ROOT/conftest.sh\"; \
+          NV_UVMHMM=\"$NV_ROOT/nvidia-uvm/uvm_hmm.c\"; \
+          if [ -n \"$NV_P74_VMA\" ] && [ -f \"$NV_CONFTEST\" ] && [ -f \"$NV_UVMHMM\" ] && \
+             ! grep -q 'vma_is_hugetlb)' \"$NV_CONFTEST\" 2>/dev/null; then \
+            if printf '%s' \"$NV_P74_VMA\" | patch -N --batch --fuzz=5 -p1 -d \"$NV_ROOT\" --dry-run > /dev/null 2>&1; then \
+              echo \"Applying NVIDIA Linux 7.4 vma_is_hugetlb conftest test ($NV_BRANCH) to $NV_ROOT...\"; \
+              printf '%s' \"$NV_P74_VMA\" | patch -N --batch --fuzz=5 -p1 -d \"$NV_ROOT\" && \
+              echo \"NVIDIA Linux 7.4 vma_is_hugetlb conftest test applied.\" || \
+              echo \"Warning: NVIDIA Linux 7.4 vma_is_hugetlb conftest test failed for $NV_ROOT - DKMS may fail.\"; \
+            else \
+              echo \"Warning: NVIDIA Linux 7.4 vma_is_hugetlb conftest test does not apply cleanly to $NV_ROOT - DKMS may fail.\"; \
+            fi; \
+          fi; \
+          if [ -n \"$NV_P74_UVM\" ] && [ -f \"$NV_UVMHMM\" ] && \
+             grep -q 'is_vm_hugetlb_page' \"$NV_UVMHMM\" 2>/dev/null && \
+             ! grep -q 'NV_VMA_IS_HUGETLB_PRESENT' \"$NV_UVMHMM\" 2>/dev/null; then \
+            if printf '%s' \"$NV_P74_UVM\" | patch -N --batch --fuzz=5 -p1 -d \"$NV_ROOT\" --dry-run > /dev/null 2>&1; then \
+              echo \"Applying NVIDIA Linux 7.4 UVM patch ($NV_BRANCH) to $NV_ROOT...\"; \
+              printf '%s' \"$NV_P74_UVM\" | patch -N --batch --fuzz=5 -p1 -d \"$NV_ROOT\" && \
+              echo \"NVIDIA Linux 7.4 UVM patch applied.\" || \
+              echo \"Warning: NVIDIA Linux 7.4 UVM patch failed for $NV_ROOT - DKMS may fail.\"; \
+            else \
+              echo \"Warning: NVIDIA Linux 7.4 UVM patch does not apply cleanly to $NV_ROOT - DKMS may fail.\"; \
+            fi; \
+          fi; \
   done; \
 done"
     )
@@ -778,8 +852,45 @@ mod tests {
     #[test]
     fn the_script_carries_the_linux_7_4_patches() {
         let script = nvidia_dkms_patch_commands();
-        assert!(script.contains("NV_P74"), "the 7.4 step is in the script");
-        assert!(NV_OPEN_KERNEL74_PATCH.contains("nvidia-drm/nvidia-drm-crtc.c") && NV_OPEN_KERNEL74_PATCH.contains("uvm_hmm.c"));
-        assert!(NV_550_KERNEL74_PATCH.contains("nvidia-drm/nvidia-drm-crtc.c") && !NV_550_KERNEL74_PATCH.contains("uvm_hmm.c"));
+        assert!(script.contains("NV_P74"), "the 7.4 steps are in the script");
+        assert!(script.contains("NV_P74_CRTC") && script.contains("NV_P74_FBDEV") && script.contains("NV_P74_VMA") && script.contains("NV_P74_UVM"));
+        assert!(script.contains("patch -N --batch --fuzz=5 -p1"), "7.4 patches use patch -N");
+        assert!(script.contains("580) NV_P74_CRTC=") && script.contains("620) NV_P74_FBDEV="));
+        assert!(!script.contains("for NV_P74 in"), "no fallback chain between branches");
+        assert!(NV_550_CRTC_KERNEL74_PATCH.contains("nvidia-drm/nvidia-drm-crtc.c"));
+        assert!(NV_550_CRTC_KERNEL74_PATCH.contains("NV_DRM_PLANE_FUNCS_HAS_ATOMIC_CREATE_STATE"));
+        assert!(!NV_550_CRTC_KERNEL74_PATCH.contains("uvm_hmm.c"));
+        assert!(NV_550_FBDEV_KERNEL74_PATCH.contains("drm_fbdev_helper.h") && !NV_550_FBDEV_KERNEL74_PATCH.contains("uvm_hmm.c"));
+        for patch in [
+            NV_580_CRTC_KERNEL74_PATCH,
+            NV_590_CRTC_KERNEL74_PATCH,
+            NV_610_CRTC_KERNEL74_PATCH,
+        ] {
+            assert!(patch.contains("NV_DRM_PLANE_FUNCS_HAS_ATOMIC_CREATE_STATE"));
+            assert!(!patch.contains("uvm_hmm.c"));
+            assert!(!patch.contains("drm_fbdev_helper.h"));
+        }
+        for patch in [
+            NV_580_FBDEV_KERNEL74_PATCH,
+            NV_590_FBDEV_KERNEL74_PATCH,
+            NV_610_FBDEV_KERNEL74_PATCH,
+            NV_620_FBDEV_KERNEL74_PATCH,
+        ] {
+            assert!(patch.contains("drm/clients/drm_fbdev_helper.h"));
+            assert!(!patch.contains("nv_vma_is_hugetlb"));
+        }
+        assert!(NV_620_FBDEV_KERNEL74_PATCH.contains("header-presence-tests.mk"));
+        assert!(NV_620_FBDEV_KERNEL74_PATCH.contains("NV_DRM_CLIENTS_DRM_FBDEV_HELPER_H_PRESENT"));
+        for patch in [
+            NV_580_UVM_KERNEL74_PATCH,
+            NV_590_UVM_KERNEL74_PATCH,
+            NV_610_UVM_KERNEL74_PATCH,
+            NV_620_UVM_KERNEL74_PATCH,
+        ] {
+            assert!(patch.contains("nv_vma_is_hugetlb"));
+            assert!(patch.contains("NV_VMA_IS_HUGETLB_PRESENT"));
+            assert!(patch.contains("VM_SPECIAL"));
+        }
+        assert!(NV_VMA_IS_HUGETLB_KERNEL74_PATCH.contains("vma_is_hugetlb)"));
     }
 }

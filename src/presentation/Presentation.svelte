@@ -1,5 +1,6 @@
 <script lang="ts">
   import { onMount, onDestroy } from "svelte";
+  import { fade } from "svelte/transition";
   import { locale } from "svelte-i18n";
   import { textsFor } from "./texts";
   import EditionArt from "./EditionArt.svelte";
@@ -133,7 +134,7 @@
     clearTimeout(exitTimer);
   });
 
-  /** The colors the background glides to for each scene. */
+  /** The colors the background fades to for each scene. */
   function colorsOf(scene: Scene | undefined): [string, string] {
     if (scene?.kind === "app") return [scene.app.a1, scene.app.a2];
     if (scene?.kind === "edition") return EDITION_COLORS[scene.id];
@@ -150,6 +151,8 @@
     return left ? [24, 50, 90] : [76, 50, 10];
   }
   $: [gx, gy, hx] = glowOf(scenes[index]);
+  /** The glows as a whole: a new pair is only drawn when something changes. */
+  $: glow = `--b1: ${b1}; --b2: ${b2}; --gx: ${gx}%; --gy: ${gy}%; --hx: ${hx}%;`;
 
   /** The programs take turns in two compositions, so no two in a row look alike. */
   const LAYOUTS = ["right", "left"] as const;
@@ -159,9 +162,15 @@
   const letters = (text: string) => text.split(" ").map((word) => word.split(""));
 </script>
 
-<div class="stage" style="--b1: {b1}; --b2: {b2}; --gx: {gx}%; --gy: {gy}%; --hx: {hx}%;">
+<div class="stage">
   <div class="grid-bg"></div>
-  <div class="bg"></div>
+  <!-- Each pair of glows is drawn once; from one scene to the next, one fades
+       out while the other fades in. -->
+  <div class="bg">
+    {#key glow}
+      <div class="glow" style={glow} transition:fade={{ duration: 1400 }}></div>
+    {/key}
+  </div>
 
   {#each scenes as scene, i (key(scene))}
     {#if i === index}
@@ -292,6 +301,9 @@
 </div>
 
 <style>
+  /* It has to run on old machines while they are busy installing. What moves all the time only uses transform and opacity:
+     no blur, no drop-shadow and no animated gradient or background, which are
+     drawn again on every frame. */
   .stage {
     --fg: #f7efe4;
     --mut: #a8a196;
@@ -316,12 +328,8 @@
     background-size: 40px 40px;
     mask-image: radial-gradient(ellipse at 50% 50%, #000 20%, transparent 75%);
     -webkit-mask-image: radial-gradient(ellipse at 50% 50%, #000 20%, transparent 75%);
-    animation: gridMove 18s linear infinite;
-  }
-  @keyframes gridMove {
-    to {
-      background-position: 40px 40px;
-    }
+    /* A layer of its own, so what moves over it does not redraw it. */
+    will-change: transform;
   }
 
   .scene {
@@ -457,6 +465,12 @@
     inset: -15%;
     z-index: 0;
     pointer-events: none;
+    animation: bgPulse 7s ease-in-out infinite alternate, bgDrift 23s ease-in-out infinite alternate;
+  }
+  .glow {
+    position: absolute;
+    inset: 0;
+    will-change: opacity;
     background: radial-gradient(
         56cqw 56cqw at calc(11.54% + var(--gx) * 0.7692) calc(11.54% + var(--gy) * 0.7692),
         var(--b1),
@@ -464,7 +478,6 @@
       ),
       radial-gradient(44cqw 44cqw at calc(11.54% + var(--hx) * 0.7692) 94.6%, var(--b2), transparent 62%);
     opacity: 0.26;
-    animation: bgPulse 7s ease-in-out infinite alternate, bgDrift 23s ease-in-out infinite alternate;
   }
   /* The glows never stand still: a slow drift on top of the pulse. */
   @keyframes bgDrift {
@@ -480,16 +493,6 @@
     100% {
       translate: 2cqw 1cqh;
     }
-  }
-  /* --b1 and --b2 are registered in styles/global.css, so the colors glide
-     from one scene to the next instead of jumping. */
-  .stage {
-    transition:
-      --b1 1.4s ease,
-      --b2 1.4s ease,
-      --gx 1.6s cubic-bezier(0.6, 0, 0.3, 1),
-      --gy 1.6s cubic-bezier(0.6, 0, 0.3, 1),
-      --hx 1.6s cubic-bezier(0.6, 0, 0.3, 1);
   }
   @keyframes bgPulse {
     to {
@@ -524,14 +527,15 @@
     box-shadow: 0 0 14px var(--a1);
   }
   .kicker .bar {
-    width: 0;
+    width: 50px;
     height: 2px;
     background: linear-gradient(90deg, var(--a1), transparent);
+    transform-origin: left;
     animation: grow 1s var(--ease) 0.5s both;
   }
   @keyframes grow {
-    to {
-      width: 50px;
+    from {
+      transform: scaleX(0);
     }
   }
 
@@ -642,7 +646,6 @@
     height: 82%;
     object-fit: contain;
     z-index: 3;
-    filter: drop-shadow(0 24px 40px rgba(255, 106, 18, 0.55));
     animation: iconIn 1.25s var(--pop) 0.2s both, float 5.5s ease-in-out 1.5s infinite;
   }
   @keyframes iconIn {
@@ -668,13 +671,19 @@
     }
   }
   .halo {
-    width: 74%;
-    height: 74%;
-    border-radius: 50%;
+    width: 112%;
+    height: 112%;
     z-index: 1;
-    filter: blur(36px);
     opacity: 0;
-    background: radial-gradient(circle, var(--a1), var(--a2) 55%, transparent 72%);
+    /* Soft by itself, and with the orange shade under the icon. */
+    background: radial-gradient(
+      closest-side,
+      color-mix(in srgb, var(--a1) 65%, var(--a2)),
+      color-mix(in srgb, var(--a1) 38%, var(--a2)) 38%,
+      color-mix(in srgb, color-mix(in srgb, var(--a1) 32%, var(--a2)) 62%, transparent) 60%,
+      color-mix(in srgb, var(--a2) 18%, transparent) 82%,
+      transparent
+    );
     animation: haloIn 1.4s ease 0.2s both, haloPulse 4s ease-in-out 1.6s infinite alternate;
   }
   @keyframes haloIn {
@@ -849,7 +858,6 @@
     object-fit: contain;
     opacity: 0;
     transform: scale(0.2) rotate(-20deg);
-    filter: drop-shadow(0 10px 16px rgba(255, 120, 20, 0.25));
     animation: popIn 0.7s var(--pop) both;
     animation-delay: calc(0.4s + var(--i) * 0.06s);
   }

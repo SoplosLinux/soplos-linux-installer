@@ -22,6 +22,7 @@
   $: [w0, w1, w2] = WALL[edition] ?? WALL.tyron;
 </script>
 
+<div class="monitor">
 <svg viewBox="0 0 320 210" class:animated role="img" aria-label={edition}>
   <defs>
     <linearGradient id="wall-{uid}" x1="0" y1="0" x2="1" y2="1">
@@ -140,13 +141,26 @@
     {/if}
   </g>
 </svg>
+</div>
 
 <style>
   svg {
     display: block;
     width: 100%;
     height: auto;
-    filter: drop-shadow(0 20px 40px rgba(255, 106, 18, 0.25));
+    position: relative;
+  }
+  .monitor {
+    position: relative;
+  }
+  /* The shade of the monitor, on its own: as a drop-shadow of the drawing it
+     was worked out again on every frame while the parts come in. */
+  .monitor::before {
+    content: "";
+    position: absolute;
+    inset: 1% 1.25% 7.6%;
+    border-radius: 12px;
+    box-shadow: 0 20px 40px rgba(255, 106, 18, 0.25);
   }
   .animated .part {
     opacity: 0;

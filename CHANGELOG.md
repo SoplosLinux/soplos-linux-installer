@@ -5,6 +5,17 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/).
 
+## [3.0.1-6] - 2026-12-24
+
+### Optimized
+
+- The presentation shown during the installation runs more smoothly on old machines. With the processor held to 30 % of one core, it goes from 20-33 to 41-47 frames per second. The scenes, the texts and the animations stay.
+  - The grid of the background no longer moves: it was the costliest part, because it was drawn again on every frame.
+  - The colors of the background fade from one scene to the next instead of being worked out on every frame.
+  - The glow and the orange shades are plain gradients and shadows instead of live blurs. The small shades of the closing wall of apps are gone.
+- The light or dark theme of the desktop is no longer asked every 4 seconds. The installer asks when it opens, when the desktop says that its theme changed and when the window gets the focus again, so the change is seen at once.
+- Six images were 1254 pixels wide. The icon of the installer is now 256 pixels and the five of the presentation 512, like the others.
+
 ## [3.0.1-5] - 2026-12-21
 
 ### Fixed

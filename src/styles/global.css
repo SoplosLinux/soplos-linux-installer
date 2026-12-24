@@ -134,31 +134,3 @@ input[type="number"]::-webkit-outer-spin-button {
 .content-scroll {
   scrollbar-gutter: stable;
 }
-
-/* The background colors and glow positions of the presentation, registered
-   so they glide from one scene to the next (src/presentation/Presentation.svelte). */
-@property --b1 {
-  syntax: "<color>";
-  inherits: true;
-  initial-value: #ffc21f;
-}
-@property --b2 {
-  syntax: "<color>";
-  inherits: true;
-  initial-value: #ff6a12;
-}
-@property --gx {
-  syntax: "<percentage>";
-  inherits: true;
-  initial-value: 76%;
-}
-@property --gy {
-  syntax: "<percentage>";
-  inherits: true;
-  initial-value: 50%;
-}
-@property --hx {
-  syntax: "<percentage>";
-  inherits: true;
-  initial-value: 10%;
-}

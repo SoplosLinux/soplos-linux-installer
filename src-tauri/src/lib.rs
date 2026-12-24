@@ -17,6 +17,10 @@ pub fn run() {
             }
         }))
         .plugin(tauri_plugin_shell::init())
+        .setup(|app| {
+            system_theme::watch_gtk_theme(app.handle().clone());
+            Ok(())
+        })
         .invoke_handler(tauri::generate_handler![
             system_theme::get_system_theme,
             commands::environment::get_environment_info,

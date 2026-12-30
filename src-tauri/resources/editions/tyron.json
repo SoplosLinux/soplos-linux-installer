@@ -15,7 +15,8 @@
     "calamares-settings-debian",
     "calamares",
     "soplos-welcome-live",
-    "soplos-linux-installer"
+    "soplos-linux-installer",
+    "rar"
   ],
   "installPackages": [
     "soplos-welcome"

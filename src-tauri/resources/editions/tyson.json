@@ -16,7 +16,8 @@
     "calamares",
     "soplos-welcome-live",
     "soplos-linux-installer",
-    "calamares-extensions-data"
+    "calamares-extensions-data",
+    "rar"
   ],
   "installPackages": [
     "soplos-welcome"

@@ -3381,7 +3381,7 @@ dependencies = [
 
 [[package]]
 name = "soplos-linux-installer"
-version = "3.0.1-6"
+version = "3.0.1-7"
 dependencies = [
  "gettext",
  "gtk",

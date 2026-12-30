@@ -5,6 +5,12 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/).
 
+## [3.0.1-7] - 2026-12-30
+
+### Changed
+
+- The `rar` compressor is removed from the installed system in every edition (Boro, Tyron, Tyson and Sway), because it is proprietary software. `unrar` stays, so RAR archives can still be opened, and anyone who wants to create them installs `rar` by hand. No other package depends on it: only `xarchiver` and `ark` suggest it.
+
 ## [3.0.1-6] - 2026-12-24
 
 ### Optimized

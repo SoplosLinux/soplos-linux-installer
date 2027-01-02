@@ -85,6 +85,14 @@ pub struct BootInfo {
     pub extra: Vec<String>,
 }
 
+/// The crypttab line of a container the initrd opens. Without x-initrd.attach
+/// a hostonly dracut keeps only the entries of the devices in use when it
+/// runs: the swap is not active then, so its line was dropped, the initrd
+/// opened it as luks-<UUID> and resume=/dev/mapper/soplos-swap waited forever.
+fn luks_entry(name: &str, uuid: &str) -> String {
+    format!("{name} UUID={uuid} none luks,discard,x-initrd.attach\n")
+}
+
 /// Step 4a: machine-id, fstab and crypttab (DESIGN.md, sections 5.4 and 7).
 /// `hibernate`: the user chose swap for hibernation, so the kernel is told
 /// where to resume from.
@@ -104,7 +112,7 @@ pub fn write_tables(ctx: &mut Ctx, volumes: &Volumes, hibernate: bool) -> Result
             continue;
         }
         let luks = uuid(ctx, part)?;
-        crypttab.push_str(&format!("{name} UUID={luks} none luks,discard\n"));
+        crypttab.push_str(&luks_entry(name, &luks));
         info.luks.push(luks);
     }
 
@@ -136,7 +144,7 @@ pub fn write_tables(ctx: &mut Ctx, volumes: &Volumes, hibernate: bool) -> Result
             }
             _ => {
                 let luks = uuid(ctx, part)?;
-                crypttab.push_str(&format!("soplos-swap UUID={luks} none luks,discard\n"));
+                crypttab.push_str(&luks_entry("soplos-swap", &luks));
                 fstab.push_str("/dev/mapper/soplos-swap none swap sw 0 0\n");
                 info.luks.push(luks);
                 info.resume = Some("/dev/mapper/soplos-swap".into());
@@ -693,6 +701,11 @@ mod tests {
     }
 
     use super::*;
+
+    #[test]
+    fn the_initrd_opens_the_containers_by_their_name() {
+        assert_eq!(luks_entry("soplos-swap", "aaaa"), "soplos-swap UUID=aaaa none luks,discard,x-initrd.attach\n");
+    }
 
     #[test]
     fn command_lines() {

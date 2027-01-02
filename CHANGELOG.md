@@ -5,6 +5,12 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/).
 
+## [3.0.1-8] - 2027-01-02
+
+### Fixed
+
+- With encryption and swap for hibernation, the installed system could wait forever at boot for `/dev/mapper/soplos-swap`. dracut left the swap out of the `crypttab` of the initrd, because it is not active during the installation, so the initrd opened it as `luks-<UUID>` and `resume=` never found it. The LUKS entries of `/etc/crypttab` now carry `x-initrd.attach`, which makes dracut keep them, also for the root and a separate encrypted `/home`.
+
 ## [3.0.1-7] - 2026-12-30
 
 ### Changed
